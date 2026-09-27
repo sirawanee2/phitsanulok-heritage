@@ -61,7 +61,7 @@
             <svg viewBox="0 0 40 40"><g fill="none" stroke="url(#goldLine)" stroke-width="2"><path d="M20 3 C24 12 32 14 37 20 C32 26 24 28 20 37 C16 28 8 26 3 20 C8 14 16 12 20 3Z"/><circle cx="20" cy="20" r="4" fill="#d4a53c"/></g></svg>
             <span>PHITSANULOK HERITAGE</span>
         </a>
-        <div class="nav-links">
+        <div class="nav-links" id="navLinks">
             <a href="#sites" data-t="nav_sites">สถานที่</a>
             <a href="#timeline" data-t="nav_timeline">เส้นทางประวัติศาสตร์</a>
             <a href="evaluation.html" data-t="nav_eval" data-lang-link>ประเมินผล</a>
@@ -71,6 +71,9 @@
             <button data-lang="en">EN</button>
             <button data-lang="zh">中文</button>
         </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
 
     <!-- Hero: slow slideshow of the pre-visit photos (360 views only inside the tour) -->
@@ -141,6 +144,6 @@
     </footer>
 
     <script src="js/guide.js?v=2"></script>
-    <script src="js/v2.js?v=17"></script>
+    <script src="js/v2.js?v=18"></script>
 </body>
 </html>

@@ -370,6 +370,17 @@ class HomeV2 {
         };
         addEventListener('scroll', onScroll, { passive: true });
         onScroll();
+
+        // mobile hamburger menu
+        const toggle = document.getElementById('navToggle');
+        const setOpen = open => {
+            nav.classList.toggle('nav-open', open);
+            toggle.setAttribute('aria-expanded', open);
+        };
+        toggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!nav.classList.contains('nav-open')); });
+        document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
+        addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
     }
 
     /* ---------- pointer: glow, hero parallax, arch tilt ---------- */
@@ -517,11 +528,24 @@ class HomeV2 {
             };
             const afterVoice = () => setTimeout(resume, Math.max(0, 1400 - (Date.now() - start)));
             if (this._voice) this._voice.pause();
-            const voice = this._voice = new Audio(`audio/kacha/${this.lang}/tap_${i + 1}.mp3`);
-            voice.addEventListener('ended', afterVoice);
-            voice.addEventListener('error', afterVoice);
-            voice.play().catch(afterVoice);
-            setTimeout(resume, 6000);   // never stay stuck if the clip stalls
+            if (this._trumpet) this._trumpet.pause();
+            const sayLine = () => {
+                const voice = this._voice = new Audio(`audio/kacha/${this.lang}/tap_${i + 1}.mp3`);
+                voice.addEventListener('ended', afterVoice);
+                voice.addEventListener('error', afterVoice);
+                voice.play().catch(afterVoice);
+            };
+            // Elephant trumpet first (audio/kacha/trumpet.mp3), then the line.
+            // If the trumpet file is missing, go straight to the line.
+            let spoke = false;
+            const next = () => { if (!spoke) { spoke = true; sayLine(); } };
+            const trumpet = this._trumpet = new Audio('audio/kacha/trumpet.mp3');
+            trumpet.volume = 0.8;
+            trumpet.addEventListener('ended', next);
+            trumpet.addEventListener('error', next);
+            trumpet.play().catch(next);
+            setTimeout(next, 3000);     // don't wait on a long trumpet clip
+            setTimeout(resume, 8000);   // never stay stuck if a clip stalls
         };
         el.addEventListener('click', play);
         el.addEventListener('keydown', (e) => { if (e.key === 'Enter') play(); });

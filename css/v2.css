@@ -196,6 +196,27 @@ a { color: inherit; text-decoration: none; }
 
 .nav-links a:hover { color: var(--gold-hi); background: rgba(212, 165, 60, 0.12); }
 
+/* hamburger toggle, shown only on narrow screens */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid rgba(212, 165, 60, 0.3);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.nav-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--gold-hi); transition: transform 0.3s var(--ease), opacity 0.3s ease; }
+.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 .langs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); }
 
 .langs button {
@@ -860,7 +881,27 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-    .nav-links { display: none; }
+    .v2-nav { gap: 10px; padding-right: 8px; }
+    .nav-toggle { display: flex; }
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        min-width: 220px;
+        flex-direction: column;
+        gap: 2px;
+        padding: 10px;
+        border-radius: 20px;
+        background: rgba(20, 9, 6, 0.94);
+        border: 1px solid rgba(212, 165, 60, 0.3);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s var(--ease), visibility 0.25s;
+    }
+    .nav-links a { padding: 12px 16px; font-size: 16px; line-height: 1.5; }
+    .nav-open .nav-links { opacity: 1; visibility: visible; transform: none; }
     .langs { margin-left: auto; }
     .chapter { padding: 110px 20px 90px; }
     .chapter-grid { grid-template-columns: 1fr; gap: 44px; }
@@ -880,7 +921,12 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 520px) {
-    .brand span { display: none; }
+    .v2-nav { padding-left: 14px; }
+    .brand { gap: 8px; }
+    .brand svg { width: 22px; height: 22px; flex-shrink: 0; }
+    /* stack as PHITSANULOK / HERITAGE so it fits beside the language switch */
+    .brand span { width: min-content; white-space: normal; font-size: 11px; letter-spacing: 0.14em; line-height: 1.2; }
+    .langs button { padding: 4px 8px; font-size: 12px; }
     .eyebrow { letter-spacing: 0.22em; font-size: 11px; gap: 10px; }
     .eyebrow::before, .eyebrow::after { width: 24px; }
     .btn { padding: 14px 24px; font-size: 15px; }
