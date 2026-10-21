@@ -70,7 +70,7 @@ class TourController {
         this.setupSitePanel();
         this.setupUI();
         this.setupSpeech();
-        if (window.ElephantGuide) this.guide = new ElephantGuide(this);
+        if (window.MascotGuide) this.guide = new MascotGuide(this);
         this.loadLocation(this.currentLocationId);
     }
 
@@ -116,11 +116,13 @@ class TourController {
     }
 
     setupUI() {
-        // Back button
-        const backBtn = document.querySelector('a.tour-back');
-        if (backBtn) {
-            backBtn.href = `index.html?lang=${this.currentLang}`;
-        }
+        // Back button label/link and language switcher state
+        this.applyLangUI();
+
+        // Language switcher
+        document.querySelectorAll('.tour-langs button').forEach(btn => {
+            btn.addEventListener('click', () => this.setLanguage(btn.dataset.lang));
+        });
 
         // Tab switching
         document.querySelectorAll('.info-tab').forEach(tab => {
@@ -159,6 +161,37 @@ class TourController {
                 window.location.href = `index.html?lang=${this.currentLang}`;
             }
         });
+    }
+
+    // Header bits that depend on the language: switcher state, back link/label
+    applyLangUI() {
+        document.documentElement.lang = this.currentLang;
+        document.querySelectorAll('.tour-langs button').forEach(b => {
+            const on = b.dataset.lang === this.currentLang;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', on);
+        });
+        const backBtn = document.querySelector('a.tour-back');
+        if (backBtn) {
+            backBtn.href = `index.html?lang=${this.currentLang}`;
+            const ui = this.content && this.content[this.currentLang] && this.content[this.currentLang].ui;
+            const label = backBtn.querySelector('span');
+            if (label && ui && ui.back) label.textContent = ui.back;
+        }
+    }
+
+    // Switch language without leaving the scene: same place and layer,
+    // and the narration restarts in the new language
+    setLanguage(lang) {
+        if (!this.content || !this.content[lang] || lang === this.currentLang) return;
+        this.stopSpeech();
+        this.currentLang = lang;
+        this.applyLangUI();
+        this.renderSceneSelector();
+        this.loadLocation(this.currentLocationId, { keepLayer: true });
+        const url = new URL(window.location);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url);
     }
 
     setupSpeech() {
@@ -227,7 +260,7 @@ class TourController {
         this._noteTimer = setTimeout(() => { el.hidden = true; }, 10000);
     }
 
-    loadLocation(locationId) {
+    loadLocation(locationId, { keepLayer = false } = {}) {
         if (!this.content || !locationId) return;
 
         const data = this.content[this.currentLang];
@@ -303,9 +336,10 @@ class TourController {
 
         // Arriving at a place always starts on the brief "overview" layer —
         // the in-depth layer is something a visitor chooses on their own.
-        this.currentLayer = 'overview';
+        // A language switch (keepLayer) stays on the layer being viewed.
+        if (!keepLayer) this.currentLayer = 'overview';
         document.querySelectorAll('.info-tab').forEach(t => {
-            t.classList.toggle('active', t.dataset.layer === 'overview');
+            t.classList.toggle('active', t.dataset.layer === this.currentLayer);
         });
 
         // Update info panel
