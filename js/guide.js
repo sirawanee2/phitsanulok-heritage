@@ -1,5 +1,5 @@
 /* ============================================
-   "น้องคชา" — LITTLE ROYAL WAR-ELEPHANT GUIDE
+   "น้องไก่เหลือง" — LITTLE ROYAL ROOSTER GUIDE (ไก่เหลืองหางขาว)
    Perches on the narration panel, talks along with the narration,
    cheers on each new scene and tells a fun fact when tapped.
    Texts live in content.json under "guide".
@@ -8,11 +8,15 @@
 const KACHA_SVG = `
 <svg class="kacha-svg" viewBox="0 0 200 210" aria-hidden="true">
     <defs>
-        <radialGradient id="kgSkin" cx="40%" cy="32%" r="78%">
-            <stop offset="0" stop-color="#d3dbe6"/>
-            <stop offset="0.55" stop-color="#9ea9bb"/>
-            <stop offset="1" stop-color="#6c788d"/>
+        <radialGradient id="kgSkin" cx="40%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#fff1b0"/>
+            <stop offset="0.5" stop-color="#f6c443"/>
+            <stop offset="1" stop-color="#c98516"/>
         </radialGradient>
+        <linearGradient id="kgWing" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0a92c"/>
+            <stop offset="1" stop-color="#b8640c"/>
+        </linearGradient>
         <linearGradient id="kgGold" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#fff3c4"/>
             <stop offset="0.45" stop-color="#e8c55c"/>
@@ -32,112 +36,96 @@ const KACHA_SVG = `
     <ellipse class="k-shadow" cx="100" cy="201" rx="46" ry="6"/>
 
     <g class="k-bob">
-        <!-- back legs + tail -->
-        <rect x="56" y="160" width="20" height="30" rx="9" fill="#6c788d"/>
-        <rect x="124" y="160" width="20" height="30" rx="9" fill="#6c788d"/>
+        <!-- white tail plumes (ไก่เหลืองหางขาว) -->
         <g class="k-tail">
-            <path d="M144 150 q16 4 15 20" stroke="#6c788d" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M159 169 l-3 7 l5 -2 l2 5 l1 -8 z" fill="#4a5466"/>
+            <path d="M128 146 C146 120 162 100 170 74 C176 104 166 132 146 156 Z"
+                  fill="#fbf8ef" stroke="#d8cfb8" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M134 154 C156 138 174 124 186 100 C186 128 172 152 148 166 Z"
+                  fill="#f2ede0" stroke="#d8cfb8" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M138 164 C160 158 176 150 188 132 C184 156 168 172 146 176 Z"
+                  fill="#fbf8ef" stroke="#d8cfb8" stroke-width="1.5" stroke-linejoin="round"/>
         </g>
 
-        <!-- body + royal saddle cloth -->
-        <ellipse cx="100" cy="157" rx="48" ry="34" fill="url(#kgSkin)"/>
-        <path d="M56 147 Q100 124 144 147 L138 179 Q100 191 62 179 Z"
-              fill="url(#kgCloth)" stroke="url(#kgGold)" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M64 153 Q100 135 136 153 L132 173 Q100 183 68 173 Z"
-              fill="none" stroke="#f4e4bc" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="3 3"/>
-        <path d="M100 151 l7 10 l-7 10 l-7 -10 z" fill="url(#kgGold)"/>
-        <circle cx="100" cy="161" r="2.4" fill="#c8313a"/>
+        <!-- legs and feet -->
+        <g stroke="#e88a1a" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M86 178 V195 M86 195 l-9 5 M86 195 v6 M86 195 l9 5"/>
+            <path d="M114 178 V195 M114 195 l-9 5 M114 195 v6 M114 195 l9 5"/>
+        </g>
+
+        <!-- body -->
+        <ellipse cx="100" cy="150" rx="46" ry="38" fill="url(#kgSkin)"/>
+        <ellipse cx="100" cy="160" rx="26" ry="21" fill="#fff4cc" opacity="0.6"/>
+
+        <!-- wings -->
+        <g class="k-wing k-wing-l">
+            <path d="M66 128 C46 132 40 156 50 176 C56 170 62 172 66 166 C70 160 72 142 66 128 Z"
+                  fill="url(#kgWing)" stroke="#9c560c" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M52 160 q8 -2 14 -10 M51 170 q8 -2 14 -8" stroke="#9c560c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="k-wing k-wing-r">
+            <path d="M134 128 C154 132 160 156 150 176 C144 170 138 172 134 166 C130 160 128 142 134 128 Z"
+                  fill="url(#kgWing)" stroke="#9c560c" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M148 160 q-8 -2 -14 -10 M149 170 q-8 -2 -14 -8" stroke="#9c560c" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- royal collar with a gold pendant -->
+        <path d="M68 117 Q100 141 132 117 L128 128 Q100 150 72 128 Z"
+              fill="url(#kgCloth)" stroke="url(#kgGold)" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M100 135 l6 8 l-6 8 l-6 -8 z" fill="url(#kgGold)"/>
+        <circle cx="100" cy="143" r="2.4" fill="#c8313a"/>
+        <circle class="k-gem" cx="102" cy="139.5" r="1.6" fill="#fff6d0"/>
         <g class="k-tassel k-tassel-l">
-            <line x1="64" y1="179" x2="62" y2="190" stroke="#e8c55c" stroke-width="2"/>
-            <circle cx="62" cy="192" r="3.2" fill="url(#kgGold)"/>
+            <line x1="72" y1="128" x2="70" y2="138" stroke="#e8c55c" stroke-width="2"/>
+            <circle cx="70" cy="140" r="3" fill="url(#kgGold)"/>
         </g>
         <g class="k-tassel k-tassel-r">
-            <line x1="136" y1="179" x2="138" y2="190" stroke="#e8c55c" stroke-width="2"/>
-            <circle cx="138" cy="192" r="3.2" fill="url(#kgGold)"/>
-        </g>
-
-        <!-- front legs with gold anklets -->
-        <rect x="72" y="167" width="22" height="31" rx="10" fill="url(#kgSkin)"/>
-        <rect x="106" y="167" width="22" height="31" rx="10" fill="url(#kgSkin)"/>
-        <rect x="71" y="183" width="24" height="5" rx="2.5" fill="url(#kgGold)"/>
-        <rect x="105" y="183" width="24" height="5" rx="2.5" fill="url(#kgGold)"/>
-        <g fill="#f3ead8">
-            <circle cx="77" cy="195" r="2.3"/><circle cx="83" cy="196" r="2.3"/><circle cx="89" cy="195" r="2.3"/>
-            <circle cx="111" cy="195" r="2.3"/><circle cx="117" cy="196" r="2.3"/><circle cx="123" cy="195" r="2.3"/>
+            <line x1="128" y1="128" x2="130" y2="138" stroke="#e8c55c" stroke-width="2"/>
+            <circle cx="130" cy="140" r="3" fill="url(#kgGold)"/>
         </g>
 
         <!-- head -->
         <g class="k-head">
-            <g class="k-ear k-ear-l">
-                <ellipse cx="50" cy="93" rx="32" ry="38" fill="url(#kgSkin)"/>
-                <ellipse cx="53" cy="95" rx="21" ry="27" fill="#eab8c2"/>
-                <circle cx="44" cy="131" r="3.4" fill="url(#kgGold)"/>
-            </g>
-            <g class="k-ear k-ear-r">
-                <ellipse cx="150" cy="93" rx="32" ry="38" fill="url(#kgSkin)"/>
-                <ellipse cx="147" cy="95" rx="21" ry="27" fill="#eab8c2"/>
-                <circle cx="156" cy="131" r="3.4" fill="url(#kgGold)"/>
+            <g class="k-comb">
+                <path d="M83 56 C78 40 89 33 94 44 C93 28 107 27 106 42 C111 31 124 36 117 56 Z"
+                      fill="#e0303c" stroke="#9e1622" stroke-width="1.5" stroke-linejoin="round"/>
             </g>
 
-            <circle cx="100" cy="91" r="44" fill="url(#kgSkin)"/>
-
-            <!-- Thai-style crown and forehead ornament -->
-            <g class="k-crown">
-                <path d="M86 62 C89 46 96 32 100 14 C104 32 111 46 114 62 Z"
-                      fill="url(#kgGold)" stroke="#8a6a1c" stroke-width="1"/>
-                <path d="M89 52 Q100 45 111 52 M92 42 Q100 36 108 42 M95 32 Q100 28 105 32"
-                      stroke="#8a6a1c" fill="none" stroke-width="1"/>
-                <path d="M71 66 Q100 47 129 66 L125 73 Q100 58 75 73 Z"
-                      fill="url(#kgGold)" stroke="#8a6a1c" stroke-width="1"/>
-                <circle cx="100" cy="60" r="4.6" fill="#c8313a" stroke="#fff3c4" stroke-width="1"/>
-                <circle cx="84" cy="66" r="2" fill="#c8313a"/>
-                <circle cx="116" cy="66" r="2" fill="#c8313a"/>
-                <path d="M95 68 L100 80 L105 68 Z" fill="url(#kgGold)"/>
-                <circle class="k-gem" cx="100" cy="14" r="3.6" fill="#fff6d0"/>
-            </g>
+            <circle cx="100" cy="86" r="38" fill="url(#kgSkin)"/>
 
             <!-- eyes (pupils follow the pointer) -->
             <g class="k-eye">
-                <ellipse cx="80" cy="89" rx="9.5" ry="11" fill="#fff"/>
+                <ellipse cx="84" cy="84" rx="9" ry="10.5" fill="#fff"/>
                 <g class="k-pupil">
-                    <circle cx="80" cy="90" r="6" fill="#1d1b2c"/>
-                    <circle cx="82.5" cy="86.5" r="2.2" fill="#fff"/>
+                    <circle cx="84" cy="85" r="5.6" fill="#1d1b2c"/>
+                    <circle cx="86.3" cy="81.8" r="2" fill="#fff"/>
                 </g>
             </g>
             <g class="k-eye">
-                <ellipse cx="120" cy="89" rx="9.5" ry="11" fill="#fff"/>
+                <ellipse cx="116" cy="84" rx="9" ry="10.5" fill="#fff"/>
                 <g class="k-pupil">
-                    <circle cx="120" cy="90" r="6" fill="#1d1b2c"/>
-                    <circle cx="122.5" cy="86.5" r="2.2" fill="#fff"/>
+                    <circle cx="116" cy="85" r="5.6" fill="#1d1b2c"/>
+                    <circle cx="118.3" cy="81.8" r="2" fill="#fff"/>
                 </g>
             </g>
             <!-- closed "^ ^" eyes, shown while .kacha.happy -->
             <g class="k-happy" fill="none" stroke="#1d1b2c" stroke-width="3.2" stroke-linecap="round">
-                <path d="M71 91 Q80 80 89 91"/>
-                <path d="M111 91 Q120 80 129 91"/>
+                <path d="M76 86 Q84 76 92 86"/>
+                <path d="M108 86 Q116 76 124 86"/>
             </g>
-            <ellipse cx="65" cy="107" rx="8" ry="5" fill="#f39aae" opacity="0.55"/>
-            <ellipse cx="135" cy="107" rx="8" ry="5" fill="#f39aae" opacity="0.55"/>
+            <ellipse cx="70" cy="101" rx="7" ry="4.5" fill="#f39aae" opacity="0.6"/>
+            <ellipse cx="130" cy="101" rx="7" ry="4.5" fill="#f39aae" opacity="0.6"/>
 
-            <!-- tusks, mouth, trunk -->
-            <path d="M84 113 Q73 122 77 131" stroke="#fff8e7" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <path d="M116 113 Q127 122 123 131" stroke="#fff8e7" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <ellipse class="k-mouth" cx="89" cy="121" rx="5.5" ry="4.5" fill="#7a3346"/>
-            <g class="k-trunk">
-                <path d="M100 99 C100 115 97 127 103 135 C109 142 121 138 119 129"
-                      stroke="#9ea9bb" stroke-width="16" fill="none" stroke-linecap="round"/>
-                <path d="M96 101 C96 115 94 125 99 132"
-                      stroke="#d3dbe6" stroke-opacity="0.55" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <g stroke="#7b879b" stroke-width="1.5" stroke-linecap="round">
-                    <path d="M94 110 h12"/><path d="M94 117 h11"/><path d="M96 124 h10"/>
-                </g>
+            <!-- wattle, open beak, upper beak -->
+            <g class="k-wattle">
+                <path d="M95 104 C90 115 94 125 100 120 C106 125 110 115 105 104 Z" fill="#e0303c" stroke="#9e1622" stroke-width="1"/>
             </g>
+            <ellipse class="k-mouth" cx="100" cy="106" rx="5" ry="5" fill="#7a3346"/>
+            <path d="M89 96 Q100 90 111 96 L100 107 Z" fill="#f59a23" stroke="#c26a0c" stroke-width="1" stroke-linejoin="round"/>
         </g>
     </g>
 </svg>`;
 
-class ElephantGuide {
+class MascotGuide {
     // host: any object with .content and .currentLang (tour or evaluation)
     // opts.key:   which content.json section holds the texts
     // opts.mode:  'panel' perches on .info-panel; 'free' is positioned by CSS
@@ -179,7 +167,7 @@ class ElephantGuide {
         this.restoreBtn = document.createElement('button');
         this.restoreBtn.type = 'button';
         this.restoreBtn.className = 'kacha-restore' + (this.opts.mode === 'panel' ? '' : ' free');
-        this.restoreBtn.textContent = '🐘';
+        this.restoreBtn.textContent = '🐓';
         ui.appendChild(this.restoreBtn);
 
         this.bubble = this.root.querySelector('.kacha-bubble');
@@ -282,7 +270,7 @@ class ElephantGuide {
             setTimeout(() => this.burst(18, ['✦', '✧', '•']), 650);
             setTimeout(() => this.say((this.t.greet || '').replace('{name}', name), 7500), 900);
         } else {
-            this.play('trumpet', 1000);
+            this.play('crow', 1000);
             this.burst(14, ['✦', '✧', '•']);
             this.say((this.pick(this.t.arrive) || '').replace('{name}', name), 5500);
         }
@@ -407,4 +395,4 @@ class ElephantGuide {
     }
 }
 
-window.ElephantGuide = ElephantGuide;
+window.MascotGuide = MascotGuide;

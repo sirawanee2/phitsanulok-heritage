@@ -1,0 +1,7 @@
+# Only the two endpoints may be called from a browser.
+# bootstrap.php and the config files are included by PHP, never served.
+Options -Indexes
+
+<FilesMatch "^(bootstrap|config|config\.example)\.php$">
+    Require all denied
+</FilesMatch>

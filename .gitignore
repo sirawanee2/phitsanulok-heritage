@@ -2,3 +2,8 @@ img/BingWallpaperInstaller.exe
 
 # Original camera files (large; the site uses the resized copies in img/pano and img/pano_hd)
 img/img_5/
+
+# Real database settings for the evaluation API (copy from api/config.example.php)
+api/config.php
+media/uploads/
+legacy-evaluations*.json

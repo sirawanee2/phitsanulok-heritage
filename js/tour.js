@@ -104,7 +104,8 @@ class TourController {
 
     async loadContent() {
         try {
-            const response = await fetch('assets/data/content.json?v=' + Date.now(), { cache: 'no-store' });
+            const response = await fetch('api/tour_content.php', { cache: 'no-store' });
+            if (!response.ok) throw new Error('Tour content unavailable');
             this.content = await response.json();
         } catch (error) {
             console.error('Error loading content:', error);
@@ -278,7 +279,7 @@ class TourController {
         // Desktop GPUs get the full-resolution panorama from img/pano_hd/;
         // phones keep the 4096px version (many can't load wider textures).
         const sdSrc = location.image_360;
-        const hdSrc = sdSrc && sdSrc.includes('/pano/') ? sdSrc.replace('/pano/', '/pano_hd/') : null;
+        const hdSrc = location.image_hd;
         let src = (hdSrc && this.canUseHD()) ? hdSrc : sdSrc;
         if (sky) sky.removeAttribute('animation');
 
@@ -838,8 +839,7 @@ class TourController {
     // AUDIO_VERSION is appended so browsers fetch a replaced mp3 instead of
     // replaying the old cached copy — bump it whenever a narration file changes.
     audioPathFor(location, layer) {
-        const file = (location.audio && location.audio[layer]) || `${location.id}_${layer}.mp3`;
-        return `audio/${this.currentLang}/${file}?v=${AUDIO_VERSION}`;
+        return `${location.audio_paths[layer]}?v=${AUDIO_VERSION}`;
     }
 
     formatDuration(seconds) {

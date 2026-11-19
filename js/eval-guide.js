@@ -1,5 +1,5 @@
 /* ============================================
-   น้องคชา ON THE EVALUATION PAGE
+   น้องไก่เหลือง ON THE EVALUATION PAGE
    Starts big in the hero, flies down to dock in the corner as the
    visitor scrolls, tracks questionnaire progress and celebrates the
    submission. Reactions never depend on the score given, so the
@@ -13,7 +13,7 @@ class EvalGuide {
         this.hero = document.querySelector('.hero-compact');
         this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        this.kacha = new ElephantGuide(sys, { key: 'guide_eval', mode: 'free', mount: document.body });
+        this.kacha = new MascotGuide(sys, { key: 'guide_eval', mode: 'free', mount: document.body });
         this.root = this.kacha.root;
         this.root.classList.add('kacha-eval');
 
@@ -125,7 +125,7 @@ class EvalGuide {
 
         if (p.answered === p.total && !this.allDoneSaid) {
             this.allDoneSaid = true;
-            this.kacha.play('trumpet', 1000);
+            this.kacha.play('crow', 1000);
             this.kacha.burst(16, ['✦', '✧', '•']);
             this.kacha.happy(2000);
             this.kacha.say(this.t.all_done || '', 7000);
@@ -168,7 +168,7 @@ class EvalGuide {
     celebrate() {
         this.updateProgress();
         this.confetti();
-        this.kacha.play('trumpet', 1000);
+        this.kacha.play('crow', 1000);
         this.kacha.burst(24, ['♥', '✦', '✧']);
         this.kacha.happy(3000);
         this.kacha.say(this.t.thanks || '', 9000);

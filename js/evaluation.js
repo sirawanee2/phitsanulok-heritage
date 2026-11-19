@@ -3,29 +3,19 @@
    CHAN PALACE VIRTUAL TOUR - EVALUATION JS
    ============================================ */
 
-// Google Sheet (via Apps Script Web App) that stores every submitted
-// evaluation, so all visitors see the same shared set of reviews instead of
-// each browser only seeing what it submitted itself.
-const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyVuEn38cIUhEyrztiSiEcu7fki_ot9n78vMJUg4TwXSB3mjgoGSOciYjjK0LksVOaH/exec';
-
-// Rows created while building/testing this Sheets integration — matched by
-// timestamp (exact and unique) rather than name, since one of them has
-// mangled Thai text from an early curl-based test. Hidden client-side so
-// nobody has to hand-edit the sheet to clean them up.
-const TEST_ROW_TIMESTAMPS = new Set([
-    '2026-09-21T16:21:45.366Z',
-    '2026-09-21T16:22:30.164Z',
-    '2026-09-21T16:26:20.812Z',
-    '2026-09-21T16:27:24.425Z',
-    '2026-09-21T16:29:39.510Z'
-]);
+const ROLE_KEYS = ['tourist', 'student', 'public', 'expert'];
+const MESSAGES = {
+    th: { save: 'บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง', load: 'โหลดผลประเมินไม่สำเร็จ กรุณาลองอีกครั้ง', mean: 'ค่าเฉลี่ยของคุณ' },
+    en: { save: 'Could not save. Please try again.', load: 'Could not load results. Please try again.', mean: 'Your average' },
+    zh: { save: '无法保存，请重试。', load: '无法加载结果，请重试。', mean: '您的平均分' }
+};
 
 class EvaluationSystem {
     constructor() {
         this.currentLang = 'th';
         this.content = null;
-        this.responses = [];
-        this.responsesLoaded = false;
+        this.summary = null;
+        this.submitting = false;
         this.currentTab = 'questionnaire';
         this.init();
     }
@@ -36,82 +26,29 @@ class EvaluationSystem {
         if (window.EvalGuide) this.guide = new EvalGuide(this);
         this.renderHero();
         this.renderTabs();
-        // Show last visit's cached reviews immediately instead of a spinner
-        // — the Sheets fetch below will silently refresh them once it
-        // resolves. Only a visitor's very first-ever visit (no cache yet)
-        // still sees the loading state.
-        try {
-            const cached = JSON.parse(localStorage.getItem('chan_palace_reviews_cache') || 'null');
-            if (cached) {
-                this.responses = cached;
-                this.responsesLoaded = true;
-            }
-        } catch (e) { /* ignore corrupt cache */ }
         this.renderContent();
         this.setupNavigation();
-        // Don't block the page on the Sheets fetch — it can be slow or
-        // blocked entirely (network policy, ad blocker), and the
-        // questionnaire tab doesn't need it. Re-render only if the visitor
-        // is already looking at the results tab once it resolves.
-        this.loadResponses().then(() => {
-            if (this.currentTab === 'results') this.renderContent();
-        });
     }
 
-    // Fetches every response from the shared Google Sheet. The header row's
-    // column names are trimmed defensively in case the sheet has stray
-    // trailing spaces (e.g. "name " instead of "name"). Apps Script's Web
-    // App redirect fails outright (an unrelated error page instead of the
-    // actual JSON) roughly half the time in practice, so this retries
-    // aggressively with a short per-attempt timeout, and falls back to the
-    // last successfully fetched copy (cached locally) if every attempt
-    // fails, rather than showing "no reviews" when reviews do exist.
     async loadResponses() {
-        for (let attempt = 1; attempt <= 6; attempt++) {
-            try {
-                const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 5000);
-                const res = await fetch(SHEET_API_URL, { signal: controller.signal });
-                clearTimeout(timeout);
-                const rows = await res.json();
-                this.responses = rows.map(row => {
-                    const norm = {};
-                    Object.keys(row).forEach(key => { norm[key.trim()] = row[key]; });
-                    let scores = {};
-                    try { scores = JSON.parse(norm.scores || '{}'); } catch (e) { scores = {}; }
-                    return {
-                        name: norm.name,
-                        role: norm.role,
-                        timestamp: norm.timestamp,
-                        scores,
-                        feedback: norm.feedback,
-                        source: 'user'
-                    };
-                }).filter(r => {
-                    // Skip rows a sheet edit left partially blank (e.g. an
-                    // accidental cell delete) — no valid date or no actual
-                    // scores means there's nothing meaningful to show.
-                    const validDate = r.timestamp && !isNaN(new Date(r.timestamp).getTime());
-                    const hasScores = r.scores && Object.values(r.scores).some(arr => Array.isArray(arr) && arr.length > 0);
-                    const isTestRow = TEST_ROW_TIMESTAMPS.has(r.timestamp);
-                    return validDate && hasScores && !isTestRow;
-                });
-                localStorage.setItem('chan_palace_reviews_cache', JSON.stringify(this.responses));
-                this.responsesLoaded = true;
-                return;
-            } catch (error) {
-                console.error(`Error loading shared reviews (attempt ${attempt}/6):`, error);
-                if (attempt < 6) await new Promise(r => setTimeout(r, 500));
-            }
-        }
-        // Every attempt failed — show the last successful fetch (from this
-        // browser's last visit) instead of an empty "no reviews" state.
+        this.resultsRequest?.abort();
+        const request = new AbortController();
+        this.resultsRequest = request;
+        this.summary = null;
+        this.resultsError = false;
+        this.renderContent();
         try {
-            this.responses = JSON.parse(localStorage.getItem('chan_palace_reviews_cache') || '[]');
-        } catch (e) {
-            this.responses = [];
+            const res = await fetch('api/get_evaluations.php', { signal: request.signal });
+            const result = await res.json();
+            if (request.signal.aborted) return;
+            if (!res.ok || !result.success || !result.summary) throw new Error('Results unavailable');
+            this.summary = result.summary;
+        } catch (error) {
+            if (request.signal.aborted) return;
+            this.resultsError = true;
+            console.error(error);
         }
-        this.responsesLoaded = true;
+        if (this.currentTab === 'results') this.renderContent();
     }
 
     async loadContent() {
@@ -125,7 +62,8 @@ class EvaluationSystem {
 
     setupLanguage() {
         const params = new URLSearchParams(window.location.search);
-        this.currentLang = params.get('lang') || 'th';
+        const lang = params.get('lang');
+        this.currentLang = ['th', 'en', 'zh'].includes(lang) ? lang : 'th';
 
         // Update nav language buttons
         document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -138,6 +76,7 @@ class EvaluationSystem {
     }
 
     switchLanguage(lang) {
+        if (this.submitting) return;
         this.currentLang = lang;
         const url = new URL(window.location);
         url.searchParams.set('lang', lang);
@@ -182,11 +121,17 @@ class EvaluationSystem {
 
         tabsContainer.querySelectorAll('.eval-tab').forEach(tab => {
             tab.addEventListener('click', (e) => {
-                this.currentTab = e.target.dataset.tab;
-                this.renderTabs();
-                this.renderContent();
+                this.openTab(e.currentTarget.dataset.tab);
             });
         });
+    }
+
+    openTab(tab) {
+        if (this.submitting) return;
+        this.currentTab = tab;
+        this.renderTabs();
+        if (tab === 'results') this.loadResponses();
+        else this.renderContent();
     }
 
     renderContent() {
@@ -219,12 +164,12 @@ class EvaluationSystem {
                 <form class="eval-form" id="evalForm">
                     <div class="form-group">
                         <label>${data.form.name_label}</label>
-                        <input type="text" name="name" class="form-input" placeholder="${data.form.name_label}">
+                        <input type="text" name="name" maxlength="100" class="form-input" placeholder="${data.form.name_label}">
                     </div>
                     <div class="form-group">
                         <label>${data.form.role_label}</label>
                         <select name="role" class="form-select" required>
-                            ${data.form.roles.map(r => `<option value="${r}">${r}</option>`).join('')}
+                            ${data.form.roles.map((label, index) => `<option value="${ROLE_KEYS[index]}">${label}</option>`).join('')}
                         </select>
                     </div>
         `;
@@ -263,8 +208,9 @@ class EvaluationSystem {
         html += `
                     <div class="form-group">
                         <label>${data.form.feedback_label}</label>
-                        <textarea name="feedback" class="form-input feedback-textarea" placeholder="${data.form.feedback_placeholder}" rows="4"></textarea>
+                        <textarea name="feedback" maxlength="2000" class="form-input feedback-textarea" placeholder="${data.form.feedback_placeholder}" rows="4"></textarea>
                     </div>
+                    <p role="alert" hidden></p>
                     <button type="submit" class="submit-btn">
                         <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -285,6 +231,7 @@ class EvaluationSystem {
     }
 
     async handleSubmit(form) {
+        if (this.submitting) return;
         const formData = new FormData(form);
         const data = this.content.evaluation[this.currentLang];
 
@@ -298,46 +245,56 @@ class EvaluationSystem {
         });
 
         const response = {
-            name: (formData.get('name') || '').trim() || '-',
-            role: formData.get('role'),
+            name: (formData.get('name') || '').trim(),
+            role_key: formData.get('role'),
+            lang: this.currentLang,
             feedback: (formData.get('feedback') || '').trim(),
-            timestamp: new Date().toISOString(),
-            scores: scores
+            scores
         };
-
+        const signature = JSON.stringify(response);
         const submitBtn = form.querySelector('.submit-btn');
-        if (submitBtn) submitBtn.disabled = true;
-
-        // Show the new response immediately in this browser rather than
-        // re-fetching the sheet right away — Apps Script's Web App redirect
-        // can return an unrelated error page on rapid consecutive calls even
-        // though the row was written fine. Other visitors pick it up the
-        // next time they load the page, via loadResponses() in init().
-        this.responses.push({ ...response, source: 'user' });
+        const status = form.querySelector('[role="alert"]');
+        const messages = MESSAGES[this.currentLang];
+        this.submitting = true;
+        submitBtn.disabled = true;
+        status.hidden = true;
 
         try {
-            await fetch(SHEET_API_URL, {
+            if (this.pendingSubmission?.signature !== signature) {
+                this.pendingSubmission = { signature, id: crypto.randomUUID() };
+            }
+            const res = await fetch('api/submit_evaluation.php', {
                 method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(response)
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...response, submission_id: this.pendingSubmission.id })
             });
+            const result = await res.json();
+            if (!res.ok || !result.success) throw new Error(result.error || 'Save failed');
+            this.pendingSubmission = null;
         } catch (error) {
-            console.error('Error submitting to shared sheet:', error);
+            status.textContent = messages.save;
+            status.hidden = false;
+            console.error(error);
+            return;
+        } finally {
+            this.submitting = false;
+            submitBtn.disabled = false;
         }
 
-        // Show success
         const successMsg = document.createElement('div');
         successMsg.className = 'success-message';
         successMsg.innerHTML = `
             <div class="success-icon">✓</div>
             <h4>${data.form.success}</h4>
-            <p>ค่าเฉลี่ยของคุณ: ${this.calculatePersonalMean(scores).toFixed(2)}</p>
-            <button class="view-results-btn" onclick="window.evaluationSystem.currentTab='results'; window.evaluationSystem.renderTabs(); window.evaluationSystem.renderContent(); window.scrollTo(0,0);">
-                ดูผลการประเมินรวม
-            </button>
+            <p>${messages.mean} ${this.calculatePersonalMean(scores).toFixed(2)}</p>
+            <button type="button" class="view-results-btn">${data.tabs.results}</button>
         `;
         form.innerHTML = '';
         form.appendChild(successMsg);
+        successMsg.querySelector('button').addEventListener('click', () => {
+            this.openTab('results');
+            window.scrollTo(0, 0);
+        });
         this.guide?.celebrate();
     }
 
@@ -351,9 +308,18 @@ class EvaluationSystem {
 
     renderResults(container) {
         const data = this.content.evaluation[this.currentLang];
-        const stats = this.calculateStatistics();
+        const stats = this.summary;
+        if (this.resultsError) {
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.className = 'view-results-btn';
+            retry.textContent = MESSAGES[this.currentLang].load;
+            retry.addEventListener('click', () => this.loadResponses());
+            container.appendChild(retry);
+            return;
+        }
 
-        if (!this.responsesLoaded) {
+        if (!stats) {
             container.innerHTML = `
                 <div class="results-container">
                     <div class="reviews-section">
@@ -379,7 +345,7 @@ class EvaluationSystem {
             return;
         }
 
-        const interpretation = this.getInterpretation(stats.overallMean);
+        const interpretation = this.getInterpretation(stats.overall_mean);
 
         let html = `
             <div class="results-container">
@@ -387,7 +353,7 @@ class EvaluationSystem {
                     <h3>${data.results.interpretation}</h3>
                     <div class="overall-score">
                         <div class="score-circle">
-                            <span class="score-value">${stats.overallMean.toFixed(2)}</span>
+                            <span class="score-value">${stats.overall_mean.toFixed(2)}</span>
                             <span class="score-max">/5.00</span>
                         </div>
                         <div class="score-label">${interpretation}</div>
@@ -402,68 +368,20 @@ class EvaluationSystem {
                     </div>
                     <div class="stat-card highlight">
                         <div class="stat-icon">📊</div>
-                        <div class="stat-value">${stats.overallMean.toFixed(2)}</div>
+                        <div class="stat-value">${stats.overall_mean.toFixed(2)}</div>
                         <div class="stat-label">${data.results.overall_mean}</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon">💬</div>
-                        <div class="stat-value">${stats.feedbackCount}</div>
+                        <div class="stat-value">${stats.feedback_count}</div>
                         <div class="stat-label">${data.results.feedback_count}</div>
                     </div>
                 </div>
 
-                <div class="reviews-section">
-                    <h4>${data.results.reviews_title}</h4>
-                    <div class="reviews-list">
-                        ${this.responses.slice().reverse().map(r => this.renderReviewCard(r)).join('')}
-                    </div>
-                </div>
             </div>
         `;
 
         container.innerHTML = html;
-    }
-
-    renderReviewCard(r) {
-        const mean = this.calculatePersonalMean(r.scores);
-        const roundedStars = Math.max(1, Math.min(5, Math.round(mean)));
-        const stars = '★'.repeat(roundedStars) + '☆'.repeat(5 - roundedStars);
-        const locale = this.currentLang === 'th' ? 'th-TH' : this.currentLang === 'zh' ? 'zh-CN' : 'en-US';
-        const date = new Date(r.timestamp).toLocaleDateString(locale);
-
-        return `
-            <div class="review-card">
-                <div class="review-header">
-                    <span class="review-name">${this.escapeHtml(r.name)}</span>
-                    <span class="review-role">${this.escapeHtml(r.role || '')}</span>
-                    <span class="review-date">${date}</span>
-                </div>
-                <div class="review-stars" title="${mean.toFixed(2)} / 5.00">${stars}</div>
-                ${r.feedback ? `<p class="review-feedback">${this.escapeHtml(r.feedback)}</p>` : ''}
-            </div>
-        `;
-    }
-
-    escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-    }
-
-    calculateStatistics() {
-        let allScores = [];
-        this.responses.forEach(r => {
-            Object.values(r.scores).forEach(arr => allScores.push(...arr));
-        });
-
-        const overallMean = allScores.length ? allScores.reduce((a, b) => a + b, 0) / allScores.length : 0;
-        const feedbackCount = this.responses.filter(r => r.feedback && r.feedback.trim().length > 0).length;
-
-        return {
-            total: this.responses.length,
-            overallMean,
-            feedbackCount
-        };
     }
 
     getInterpretation(mean) {

@@ -7,8 +7,8 @@
     <meta name="description" content="ระบบนำชมเสมือนจริงมรดกโบราณสถานเมืองพิษณุโลก 360 องศา พร้อมเสียงบรรยายสามภาษา">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/guide.css?v=2">
-    <link rel="stylesheet" href="css/v2.css?v=10">
+    <link rel="stylesheet" href="css/guide.css?v=3">
+    <link rel="stylesheet" href="css/v2.css?v=13">
 </head>
 <body class="locked">
     <!-- Shared SVG shapes: Thai arch clip + ornaments -->
@@ -87,7 +87,7 @@
         <div class="hero-inner" id="heroInner">
             <div class="eyebrow" data-t="eyebrow">VIRTUAL HERITAGE · 360°</div>
             <h1 class="hero-title" id="heroTitle">มรดกโบราณสถาน พิษณุโลก</h1>
-            <p class="hero-sub" data-t="hero_sub">ก้าวเข้าสู่ดินแดนสองแคว เมืองพระพุทธชินราชและแผ่นดินเกิดสมเด็จพระนเรศวรมหาราช ผ่านภาพเสมือนจริง 360 องศา พร้อมเสียงบรรยายสามภาษา</p>
+            <p class="hero-sub" data-t="hero_sub">ก้าวเข้าสู่ดินแดนสองแคว เมืองพระพุทธชินราชและแผ่นดินเกิดสมเด็จพระนเรศวรมหาราช มากกว่าการชม คือการได้ยืนอยู่ตรงนั้น</p>
         </div>
         <a class="hero-360" href="#sites">
             <span data-t="turning">ของดีอยู่ข้างล่าง เลื่อนเลย</span>
@@ -130,7 +130,7 @@
     <section class="finale">
         <div class="kacha-stage reveal" id="kachaStage"></div>
         <h2 class="foil reveal d1" data-t="fin_title">พร้อมออกเดินทางแล้วหรือยัง</h2>
-        <p class="reveal d2" data-t="fin_text">ให้น้องคชา ช้างศึกน้อยแห่งพิษณุโลก พาคุณเที่ยวครบทั้งหกสถานที่ ได้ทุกที่ ทุกเวลา</p>
+        <p class="reveal d2" data-t="fin_text">ให้น้องไก่เหลือง ไก่เหลืองหางขาวตัวน้อยแห่งพิษณุโลก พาคุณเที่ยวครบทั้งหกสถานที่ ได้ทุกที่ ทุกเวลา</p>
         <div class="reveal d3" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
             <a class="btn btn-gold" id="startBtn2" href="tour.html?id=wat_phra_buddha_chinnarat&lang=th"><span data-t="start">เริ่มการนำชม</span></a>
             <a class="btn btn-ghost" href="evaluation.html" data-lang-link><span data-t="nav_eval">ประเมินผล</span></a>
@@ -140,10 +140,12 @@
     <footer class="v2-footer">
         <div class="brand"><span>PHITSANULOK HERITAGE</span></div>
         <p data-t="footer">ระบบนำชมเสมือนจริงมรดกโบราณสถานเมืองพิษณุโลก · มหาวิทยาลัยราชภัฏพิบูลสงคราม</p>
+        <p data-visit-count hidden>จำนวนครั้งเข้าชม <output></output></p>
         <p style="margin-top:6px;opacity:.7">© 2026 Phitsanulok Heritage Sites Virtual Tour</p>
     </footer>
 
-    <script src="js/guide.js?v=2"></script>
-    <script src="js/v2.js?v=18"></script>
+    <script src="js/guide.js?v=3"></script>
+    <script src="js/v2.js?v=22"></script>
+    <script src="js/visits.js" defer></script>
 </body>
 </html>

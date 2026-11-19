@@ -39,7 +39,9 @@ class ChanPalaceApp {
 
     async loadContent() {
         try {
-            const response = await fetch('assets/data/content.json?v=' + Date.now(), { cache: 'no-store' });
+            const source = document.querySelector('#evalForm, .eval-content') ? 'assets/data/content.json' : 'api/tour_content.php';
+            const response = await fetch(source, { cache: 'no-store' });
+            if (!response.ok) throw new Error('Site content unavailable');
             this.content = await response.json();
         } catch (error) {
             console.error('Error loading content:', error);

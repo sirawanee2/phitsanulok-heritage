@@ -9,8 +9,8 @@
         "short_name": "พระพุทธชินราช",
         "summary": "พระพุทธรูปคู่บ้านคู่เมืองพิษณุโลก งดงามตามแบบศิลปะสุโขทัย ประดิษฐานริมแม่น้ำน่าน",
         "sky_rotation": -90,
-        "image_360": "img/pano/01.jpg",
-        "thumbnail": "img/thumbs/01.jpg",
+        "image_360": "img/pano/01_พระพุทธชินราช.jpg",
+        "thumbnail": "img/thumbs/01_พระพุทธชินราช.jpg",
         "audio": { "overview": "01_พระพุทธชินราช_ทั่วไป.mp3", "deep_dive": "01_พระพุทธชินราช_เจาะลึก.mp3" },
         "overview": {
           "title": "ภาพรวม",
@@ -61,8 +61,8 @@
         "short_name": "พระปรางค์ประธาน",
         "summary": "พระปรางค์ศูนย์กลางของวัดพระศรีรัตนมหาธาตุ ประดิษฐานพระบรมสารีริกธาตุ",
         "sky_rotation": -90,
-        "image_360": "img/pano/02.jpg",
-        "thumbnail": "img/thumbs/02.jpg",
+        "image_360": "img/pano/02_พระปรางค์ประธาน.jpg",
+        "thumbnail": "img/thumbs/02_พระปรางค์ประธาน_123.jpg",
         "audio": { "overview": "02_พระปรางค์ประธาน_ทั่วไป.mp3", "deep_dive": "02_พระปรางค์ประธาน_เจาะลึก.mp3" },
         "overview": {
           "title": "ภาพรวม",
@@ -113,8 +113,8 @@
         "short_name": "วัดวิหารทอง",
         "summary": "โบราณสถานริมแม่น้ำน่านใกล้พระราชวังจันทน์ เดิมมีวิหารประดิษฐานพระพุทธรูปปางลีลาปิดทอง",
         "sky_rotation": -73,
-        "image_360": "img/pano/03.jpg",
-        "thumbnail": "img/thumbs/03.jpg",
+        "image_360": "img/pano/03_วัดวิหารทอง.jpg",
+        "thumbnail": "img/thumbs/03_วัดวิหารทอง.jpg",
         "audio": { "overview": "03_วัดวิหารทอง_ทั่วไป.mp3", "deep_dive": "03_วัดวิหารทอง_เจาะลึก.mp3" },
         "overview": {
           "title": "ภาพรวม",
@@ -165,8 +165,8 @@
         "short_name": "อาคารขุนพิเรนทรเทพ",
         "summary": "อาคารไม้เก่าในเขตพระราชวังจันทน์ อดีตที่ทำการสำนักงานป่าไม้ภาคพิษณุโลก",
         "sky_rotation": -90,
-        "image_360": "img/pano/04.jpg",
-        "thumbnail": "img/thumbs/04.jpg",
+        "image_360": "img/pano/04_อาคารขุนพิเรนทรเทพ.jpg",
+        "thumbnail": "img/thumbs/04_อาคารขุนพิเรนทรเทพ.jpg",
         "audio": { "overview": "04_อาคารขุนพิเรนทรเทพ_ทั่วไป.mp3", "deep_dive": "04_อาคารขุนพิเรนทรเทพ_เจาะลึก.mp3" },
         "overview": {
           "title": "ภาพรวม",
@@ -217,8 +217,8 @@
         "short_name": "ศาลสมเด็จพระนเรศวรฯ",
         "summary": "สถานที่ประสูติของสมเด็จพระนเรศวรมหาราช ศูนย์รวมใจของชาวพิษณุโลก",
         "sky_rotation": -90,
-        "image_360": "img/pano/05.jpg",
-        "thumbnail": "img/thumbs/05.jpg",
+        "image_360": "img/pano/05_ศาลสมเด็จพระนเรศวร.jpg",
+        "thumbnail": "img/thumbs/05_ศาลสมเด็จพระนเรศวร.jpg",
         "audio": { "overview": "05_ศาลพระนเรศวร_ทั่วไป.mp3", "deep_dive": "05_ศาลพระนเรศวร_เจาะลึก.mp3" },
         "overview": {
           "title": "ภาพรวม",
@@ -269,8 +269,8 @@
         "short_name": "พระอัฏฐารส",
         "summary": "พระพุทธรูปยืนองค์ใหญ่สูงราว 18 ศอก คู่บ้านคู่เมืองพิษณุโลกกับพระพุทธชินราช",
         "sky_rotation": -90,
-        "image_360": "img/pano/07.jpg",
-        "thumbnail": "img/thumbs/07.jpg",
+        "image_360": "img/pano/07_พระอัฏฐารส.jpg",
+        "thumbnail": "img/thumbs/07_พระอัฏฐารส_121.jpg",
         "audio": { "overview": "06_พระอัฏฐารส_ทั่วไป.mp3", "deep_dive": "06_พระอัฏฐารส_เจาะลึก.mp3" },
         "overview": {
           "title": "ภาพรวม",
@@ -340,8 +340,8 @@
         "short_name": "Buddha Chinnarat",
         "summary": "Phitsanulok's sacred Buddha image, a masterpiece of Sukhothai art, enshrined beside the Nan River.",
         "sky_rotation": -90,
-        "image_360": "img/pano/01.jpg",
-        "thumbnail": "img/thumbs/01.jpg",
+        "image_360": "img/pano/01_พระพุทธชินราช.jpg",
+        "thumbnail": "img/thumbs/01_พระพุทธชินราช.jpg",
         "audio": { "overview": "01_พระพุทธชินราช_ทั่วไป.mp3", "deep_dive": "01_พระพุทธชินราช_เจาะลึก.mp3" },
         "overview": {
           "title": "Overview",
@@ -392,8 +392,8 @@
         "short_name": "Main Prang",
         "summary": "The central prang of Wat Phra Si Rattana Mahathat, enshrining relics of the Buddha.",
         "sky_rotation": -90,
-        "image_360": "img/pano/02.jpg",
-        "thumbnail": "img/thumbs/02.jpg",
+        "image_360": "img/pano/02_พระปรางค์ประธาน.jpg",
+        "thumbnail": "img/thumbs/02_พระปรางค์ประธาน_123.jpg",
         "audio": { "overview": "02_พระปรางค์ประธาน_ทั่วไป.mp3", "deep_dive": "02_พระปรางค์ประธาน_เจาะลึก.mp3" },
         "overview": {
           "title": "Overview",
@@ -444,8 +444,8 @@
         "short_name": "Wat Wihan Thong",
         "summary": "An archaeological site by the Nan River near Chan Palace; once home to a gilded walking Buddha.",
         "sky_rotation": -73,
-        "image_360": "img/pano/03.jpg",
-        "thumbnail": "img/thumbs/03.jpg",
+        "image_360": "img/pano/03_วัดวิหารทอง.jpg",
+        "thumbnail": "img/thumbs/03_วัดวิหารทอง.jpg",
         "audio": { "overview": "03_วัดวิหารทอง_ทั่วไป.mp3", "deep_dive": "03_วัดวิหารทอง_เจาะลึก.mp3" },
         "overview": {
           "title": "Overview",
@@ -496,8 +496,8 @@
         "short_name": "Khun Phiren Thep Bldg",
         "summary": "An old timber building in the Chan Palace grounds, once the Phitsanulok regional forestry office.",
         "sky_rotation": -90,
-        "image_360": "img/pano/04.jpg",
-        "thumbnail": "img/thumbs/04.jpg",
+        "image_360": "img/pano/04_อาคารขุนพิเรนทรเทพ.jpg",
+        "thumbnail": "img/thumbs/04_อาคารขุนพิเรนทรเทพ.jpg",
         "audio": { "overview": "04_อาคารขุนพิเรนทรเทพ_ทั่วไป.mp3", "deep_dive": "04_อาคารขุนพิเรนทรเทพ_เจาะลึก.mp3" },
         "overview": {
           "title": "Overview",
@@ -548,8 +548,8 @@
         "short_name": "Naresuan Shrine",
         "summary": "Birthplace of King Naresuan the Great and a spiritual centre for the people of Phitsanulok.",
         "sky_rotation": -90,
-        "image_360": "img/pano/05.jpg",
-        "thumbnail": "img/thumbs/05.jpg",
+        "image_360": "img/pano/05_ศาลสมเด็จพระนเรศวร.jpg",
+        "thumbnail": "img/thumbs/05_ศาลสมเด็จพระนเรศวร.jpg",
         "audio": { "overview": "05_ศาลพระนเรศวร_ทั่วไป.mp3", "deep_dive": "05_ศาลพระนเรศวร_เจาะลึก.mp3" },
         "overview": {
           "title": "Overview",
@@ -600,8 +600,8 @@
         "short_name": "Phra Attharos",
         "summary": "A great standing Buddha about ten metres tall, revered alongside Phra Buddha Chinnarat.",
         "sky_rotation": -90,
-        "image_360": "img/pano/07.jpg",
-        "thumbnail": "img/thumbs/07.jpg",
+        "image_360": "img/pano/07_พระอัฏฐารส.jpg",
+        "thumbnail": "img/thumbs/07_พระอัฏฐารส_121.jpg",
         "audio": { "overview": "06_พระอัฏฐารส_ทั่วไป.mp3", "deep_dive": "06_พระอัฏฐารส_เจาะลึก.mp3" },
         "overview": {
           "title": "Overview",
@@ -671,8 +671,8 @@
         "short_name": "成功佛",
         "summary": "彭世洛府的神圣佛像，素可泰艺术杰作，供奉于难河之畔。",
         "sky_rotation": -90,
-        "image_360": "img/pano/01.jpg",
-        "thumbnail": "img/thumbs/01.jpg",
+        "image_360": "img/pano/01_พระพุทธชินราช.jpg",
+        "thumbnail": "img/thumbs/01_พระพุทธชินราช.jpg",
         "audio": { "overview": "01_พระพุทธชินราช_ทั่วไป.mp3", "deep_dive": "01_พระพุทธชินราช_เจาะลึก.mp3" },
         "overview": {
           "title": "概览",
@@ -723,8 +723,8 @@
         "short_name": "主塔",
         "summary": "大舍利寺中心的主塔，供奉佛陀舍利。",
         "sky_rotation": -90,
-        "image_360": "img/pano/02.jpg",
-        "thumbnail": "img/thumbs/02.jpg",
+        "image_360": "img/pano/02_พระปรางค์ประธาน.jpg",
+        "thumbnail": "img/thumbs/02_พระปรางค์ประธาน_123.jpg",
         "audio": { "overview": "02_พระปรางค์ประธาน_ทั่วไป.mp3", "deep_dive": "02_พระปรางค์ประธาน_เจาะลึก.mp3" },
         "overview": {
           "title": "概览",
@@ -775,8 +775,8 @@
         "short_name": "金殿寺",
         "summary": "难河畔、邻近占王宫的考古遗址，原供奉一尊贴金行走佛像。",
         "sky_rotation": -73,
-        "image_360": "img/pano/03.jpg",
-        "thumbnail": "img/thumbs/03.jpg",
+        "image_360": "img/pano/03_วัดวิหารทอง.jpg",
+        "thumbnail": "img/thumbs/03_วัดวิหารทอง.jpg",
         "audio": { "overview": "03_วัดวิหารทอง_ทั่วไป.mp3", "deep_dive": "03_วัดวิหารทอง_เจาะลึก.mp3" },
         "overview": {
           "title": "概览",
@@ -827,8 +827,8 @@
         "short_name": "坤披伦贴楼",
         "summary": "占王宫范围内的老木楼，曾是彭世洛区域林业办公室。",
         "sky_rotation": -90,
-        "image_360": "img/pano/04.jpg",
-        "thumbnail": "img/thumbs/04.jpg",
+        "image_360": "img/pano/04_อาคารขุนพิเรนทรเทพ.jpg",
+        "thumbnail": "img/thumbs/04_อาคารขุนพิเรนทรเทพ.jpg",
         "audio": { "overview": "04_อาคารขุนพิเรนทรเทพ_ทั่วไป.mp3", "deep_dive": "04_อาคารขุนพิเรนทรเทพ_เจาะลึก.mp3" },
         "overview": {
           "title": "概览",
@@ -879,8 +879,8 @@
         "short_name": "纳黎萱纪念祠",
         "summary": "纳黎萱大帝的诞生地，也是彭世洛民众的精神中心。",
         "sky_rotation": -90,
-        "image_360": "img/pano/05.jpg",
-        "thumbnail": "img/thumbs/05.jpg",
+        "image_360": "img/pano/05_ศาลสมเด็จพระนเรศวร.jpg",
+        "thumbnail": "img/thumbs/05_ศาลสมเด็จพระนเรศวร.jpg",
         "audio": { "overview": "05_ศาลพระนเรศวร_ทั่วไป.mp3", "deep_dive": "05_ศาลพระนเรศวร_เจาะลึก.mp3" },
         "overview": {
           "title": "概览",
@@ -931,8 +931,8 @@
         "short_name": "帕阿他罗立佛",
         "summary": "一尊约十米高的大型立佛，与成功佛一同受人敬仰。",
         "sky_rotation": -90,
-        "image_360": "img/pano/07.jpg",
-        "thumbnail": "img/thumbs/07.jpg",
+        "image_360": "img/pano/07_พระอัฏฐารส.jpg",
+        "thumbnail": "img/thumbs/07_พระอัฏฐารส_121.jpg",
         "audio": { "overview": "06_พระอัฏฐารส_ทั่วไป.mp3", "deep_dive": "06_พระอัฏฐารส_เจาะลึก.mp3" },
         "overview": {
           "title": "概览",
@@ -1142,15 +1142,15 @@
   },
   "guide": {
     "th": {
-      "name": "น้องคชา · ช้างศึกน้อย",
-      "hint": "แตะน้องคชาเพื่อฟังเกร็ดความรู้",
-      "greet": "สวัสดีครับ! ผมชื่อน้องคชา ช้างศึกน้อยแห่งเมืองพิษณุโลก วันนี้ผมจะพาเที่ยว{name}เองครับ 🐘",
+      "name": "น้องไก่เหลือง · ไก่เหลืองหางขาว",
+      "hint": "แตะน้องไก่เหลืองเพื่อฟังเกร็ดความรู้",
+      "greet": "สวัสดีครับ! ผมชื่อน้องไก่เหลือง ไก่เหลืองหางขาวตัวน้อยแห่งเมืองพิษณุโลก วันนี้ผมจะพาเที่ยว{name}เองครับ 🐓",
       "arrive": [
-        "ตู้ดดด~ มาถึง{name}แล้ว! ลองลากหน้าจอหมุนดูรอบ ๆ นะครับ",
+        "เอ้กอี้เอ้กเอ้ก~ มาถึง{name}แล้ว! ลองลากหน้าจอหมุนดูรอบ ๆ นะครับ",
         "ถึงแล้วครับ {name}! กดฟังเสียงบรรยายไปพร้อมกับผมนะ",
         "ว้าว {name} สวยมากเลย! มองให้ครบทุกมุมนะครับ"
       ],
-      "back": ["ผมกลับมาแล้วครับ! 🐘", "คิดถึงผมเหรอครับ? ไปเที่ยวต่อกัน!"],
+      "back": ["ผมกลับมาแล้วครับ! 🐓", "คิดถึงผมเหรอครับ? ไปเที่ยวต่อกัน!"],
       "talking": "ฟังเพลิน ๆ นะครับ ♪",
       "tips": [
         "ลากหน้าจอเพื่อหมุนดูรอบทิศ 360 องศาได้เลยครับ",
@@ -1159,22 +1159,22 @@
         "รู้ไหมครับ? สมเด็จพระนเรศวรทรงชนะศึกยุทธหัตถีบนหลังช้างทรง “เจ้าพระยาไชยานุภาพ”",
         "รู้ไหมครับ? พระราชวังจันทน์คือสถานที่ประสูติของสมเด็จพระนเรศวรมหาราช",
         "รู้ไหมครับ? พระพุทธชินราชได้รับการยกย่องว่างดงามที่สุดองค์หนึ่งของไทย",
-        "รู้ไหมครับ? ช้างเป็นสัตว์สัญลักษณ์ของชาติไทย และวันช้างไทยตรงกับวันที่ 13 มีนาคม",
+        "รู้ไหมครับ? ตำนานเล่าว่าไก่เหลืองหางขาวของสมเด็จพระนเรศวร เคยชนะไก่ของพระมหาอุปราชาแห่งหงสาวดี",
         "ถ้าไปวัดจริง อย่าลืมแต่งกายสุภาพนะครับ 🙏"
       ],
-      "hide": "ซ่อนน้องคชา",
-      "show": "เรียกน้องคชา"
+      "hide": "ซ่อนน้องไก่เหลือง",
+      "show": "เรียกน้องไก่เหลือง"
     },
     "en": {
-      "name": "Kacha · the little war elephant",
-      "hint": "Tap Kacha for a fun fact",
-      "greet": "Hello! I'm Kacha, the little war elephant of Phitsanulok. Let me show you around {name}! 🐘",
+      "name": "Kai Lueang · the little golden rooster",
+      "hint": "Tap Kai Lueang for a fun fact",
+      "greet": "Hello! I'm Kai Lueang, the little golden rooster of Phitsanulok. Let me show you around {name}! 🐓",
       "arrive": [
-        "Toot-toot! We've reached {name}. Drag the screen to look all around!",
+        "Cock-a-doodle-doo! We've reached {name}. Drag the screen to look all around!",
         "Here we are at {name}! Press play and listen along with me.",
         "Wow, {name} is beautiful! Take a look in every direction."
       ],
-      "back": ["I'm back! 🐘", "Missed me? Let's keep exploring!"],
+      "back": ["I'm back! 🐓", "Missed me? Let's keep exploring!"],
       "talking": "Enjoy the story ♪",
       "tips": [
         "Drag the screen to look around in full 360°.",
@@ -1183,22 +1183,22 @@
         "Did you know? King Naresuan won his famous elephant duel riding Chao Phraya Chaiyanuphap.",
         "Did you know? Chan Palace is where King Naresuan the Great was born.",
         "Did you know? Phra Buddha Chinnarat is considered one of the most beautiful Buddha images in Thailand.",
-        "Did you know? The elephant is Thailand's national animal, and Thai Elephant Day is 13 March.",
+        "Did you know? Legend says King Naresuan's golden, white-tailed rooster beat the Burmese crown prince's rooster in a famous cockfight.",
         "When you visit a real temple, please dress modestly 🙏"
       ],
-      "hide": "Hide Kacha",
-      "show": "Call Kacha back"
+      "hide": "Hide Kai Lueang",
+      "show": "Call Kai Lueang back"
     },
     "zh": {
-      "name": "小象卡查 · 小战象",
-      "hint": "点一点卡查，听趣味知识",
-      "greet": "你好！我是彭世洛的小战象卡查，今天由我带你参观{name}！🐘",
+      "name": "小黄鸡 · 黄羽白尾小公鸡",
+      "hint": "点一点小黄鸡，听趣味知识",
+      "greet": "你好！我是彭世洛的小公鸡小黄鸡，今天由我带你参观{name}！🐓",
       "arrive": [
-        "嘟嘟～到{name}啦！拖动屏幕看看四周吧！",
+        "喔喔喔～到{name}啦！拖动屏幕看看四周吧！",
         "我们到{name}了！点播放，和我一起听讲解吧。",
         "哇，{name}好美！每个角度都看看吧。"
       ],
-      "back": ["我回来啦！🐘", "想我了吗？继续参观吧！"],
+      "back": ["我回来啦！🐓", "想我了吗？继续参观吧！"],
       "talking": "慢慢听哦 ♪",
       "tips": [
         "拖动屏幕即可 360° 环顾四周。",
@@ -1207,73 +1207,73 @@
         "你知道吗？纳黎萱王骑着战象“昭帕耶猜亚努帕”赢得了著名的象战。",
         "你知道吗？占王宫是纳黎萱大帝的出生地。",
         "你知道吗？成功佛被誉为泰国最美的佛像之一。",
-        "你知道吗？大象是泰国的国兽，泰国大象日是 3 月 13 日。",
+        "你知道吗？传说纳黎萱王的黄羽白尾斗鸡，曾战胜缅甸王储的斗鸡。",
         "参观真实寺庙时，请穿着得体 🙏"
       ],
-      "hide": "隐藏卡查",
-      "show": "叫回卡查"
+      "hide": "隐藏小黄鸡",
+      "show": "叫回小黄鸡"
     }
   },
   "guide_eval": {
     "th": {
-      "name": "น้องคชา · ช้างศึกน้อย",
-      "hint": "แตะน้องคชาเพื่อดูคำแนะนำ",
-      "greet": "สวัสดีครับ! ผมน้องคชาเองครับ 🐘 ช่วยประเมินระบบนำชมให้ผมหน่อยนะครับ ใช้เวลาเพียงไม่กี่นาที",
+      "name": "น้องไก่เหลือง · ไก่เหลืองหางขาว",
+      "hint": "แตะน้องไก่เหลืองเพื่อดูคำแนะนำ",
+      "greet": "สวัสดีครับ! ผมน้องไก่เหลืองเองครับ 🐓 ช่วยประเมินระบบนำชมให้ผมหน่อยนะครับ ใช้เวลาเพียงไม่กี่นาที",
       "progress": "ตอบแล้ว {n}/{total}",
       "dim_done": "เยี่ยมเลยครับ! ครบด้านที่ {d} แล้ว เหลืออีก {left} ด้าน",
       "all_done": "ครบทุกข้อแล้วครับ! 🎉 เขียนข้อเสนอแนะเพิ่มได้ แล้วกด “ส่งแบบประเมิน” เลยครับ",
       "missing": "ยังเหลืออีก {n} ข้อนะครับ ช่วยให้คะแนนให้ครบก่อนส่งนะ",
       "thanks": "ขอบคุณมาก ๆ ครับ 🙏 ทุกความคิดเห็นช่วยพัฒนาระบบนำชมมรดกพิษณุโลกได้จริง ๆ",
       "results": "นี่คือผลการประเมินรวมจากผู้ใช้ทุกคนครับ 📊",
-      "back": ["ผมกลับมาแล้วครับ! 🐘"],
+      "back": ["ผมกลับมาแล้วครับ! 🐓"],
       "tips": [
         "ตอบตามความรู้สึกจริงได้เลยนะครับ ทุกคำตอบมีค่าเท่ากัน",
         "แตะดาวเพื่อให้คะแนน 1 ถึง 5 ครับ",
         "ช่องข้อเสนอแนะด้านล่างก็สำคัญมากนะครับ ✍️",
         "ผมจะคอยนับให้ว่าตอบไปกี่ข้อแล้ว ดูได้ที่ป้ายใต้ตัวผมครับ"
       ],
-      "hide": "ซ่อนน้องคชา",
-      "show": "เรียกน้องคชา"
+      "hide": "ซ่อนน้องไก่เหลือง",
+      "show": "เรียกน้องไก่เหลือง"
     },
     "en": {
-      "name": "Kacha · the little war elephant",
-      "hint": "Tap Kacha for help",
-      "greet": "Hello, it's Kacha again! 🐘 Could you rate the virtual tour for me? It only takes a few minutes.",
+      "name": "Kai Lueang · the little golden rooster",
+      "hint": "Tap Kai Lueang for help",
+      "greet": "Hello, it's Kai Lueang again! 🐓 Could you rate the virtual tour for me? It only takes a few minutes.",
       "progress": "Answered {n}/{total}",
       "dim_done": "Great! Section {d} is done, {left} to go.",
       "all_done": "All questions answered! 🎉 Add any comments, then press submit.",
       "missing": "{n} questions still need an answer before you can submit.",
       "thanks": "Thank you so much! 🙏 Every response helps improve the Phitsanulok heritage tour.",
       "results": "Here are the combined results from everyone 📊",
-      "back": ["I'm back! 🐘"],
+      "back": ["I'm back! 🐓"],
       "tips": [
         "Answer honestly: every answer counts the same.",
         "Tap the stars to give a score from 1 to 5.",
         "The comments box at the bottom matters a lot too ✍️",
         "I'm counting your answers: check the badge under me."
       ],
-      "hide": "Hide Kacha",
-      "show": "Call Kacha back"
+      "hide": "Hide Kai Lueang",
+      "show": "Call Kai Lueang back"
     },
     "zh": {
-      "name": "小象卡查 · 小战象",
-      "hint": "点一点卡查查看提示",
-      "greet": "你好，我是卡查！🐘 请帮我评价这个虚拟导览吧，只需几分钟。",
+      "name": "小黄鸡 · 黄羽白尾小公鸡",
+      "hint": "点一点小黄鸡查看提示",
+      "greet": "你好，我是小黄鸡！🐓 请帮我评价这个虚拟导览吧，只需几分钟。",
       "progress": "已答 {n}/{total}",
       "dim_done": "太棒了！第 {d} 部分完成，还剩 {left} 部分。",
       "all_done": "全部答完啦！🎉 可以写下建议，然后点击提交。",
       "missing": "还有 {n} 题未作答，请答完再提交。",
       "thanks": "非常感谢！🙏 每一份意见都能帮助改进彭世洛文化遗产导览。",
       "results": "这是所有用户的综合评价结果 📊",
-      "back": ["我回来啦！🐘"],
+      "back": ["我回来啦！🐓"],
       "tips": [
         "请按真实感受作答，每个答案同样重要。",
         "点击星星给出 1 到 5 分。",
         "下方的建议栏也很重要哦 ✍️",
         "我会帮你计数，看看我下方的标签。"
       ],
-      "hide": "隐藏卡查",
-      "show": "叫回卡查"
+      "hide": "隐藏小黄鸡",
+      "show": "叫回小黄鸡"
     }
   },
   "evaluation": {

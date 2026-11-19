@@ -8,7 +8,7 @@ const T = {
         nav_sites: 'สถานที่', nav_timeline: 'เส้นทางประวัติศาสตร์', nav_eval: 'ประเมินผล',
         eyebrow: 'VIRTUAL HERITAGE · 360°',
         hero_title: 'มรดกโบราณสถาน พิษณุโลก',
-        hero_sub: 'ก้าวเข้าสู่ดินแดนสองแคว เมืองพระพุทธชินราชและแผ่นดินเกิดสมเด็จพระนเรศวรมหาราช ผ่านภาพเสมือนจริง 360 องศา พร้อมเสียงบรรยายสามภาษา',
+        hero_sub: 'ก้าวเข้าสู่ดินแดนสองแคว เมืองพระพุทธชินราชและแผ่นดินเกิดสมเด็จพระนเรศวรมหาราช มากกว่าการชม คือการได้ยืนอยู่ตรงนั้น',
         start: 'เริ่มการนำชม', turning: 'ของดีอยู่ข้างล่าง เลื่อนเลย',
         sites_kicker: 'SIX SACRED PLACES', sites_title: 'หกสถานที่ หนึ่งการเดินทาง',
         sites_desc: 'จากวิหารพระพุทธชินราชริมแม่น้ำน่าน ข้ามฝั่งสู่พระราชวังจันทน์ ดินแดนที่สมเด็จพระนเรศวรทรงประสูติ',
@@ -16,7 +16,7 @@ const T = {
         tl_kicker: '670 YEARS OF HISTORY', tl_title: 'เส้นทางแห่งกาลเวลา',
         stats: ['สถานที่สำคัญ', 'องศา มองได้รอบทิศ', 'ภาษาบรรยาย', 'คลิปเสียงบรรยาย'],
         fin_title: 'พร้อมออกเดินทางแล้วหรือยัง',
-        fin_text: 'ให้น้องคชา ช้างศึกน้อยแห่งพิษณุโลก พาคุณเที่ยวครบทั้งหกสถานที่ ได้ทุกที่ ทุกเวลา',
+        fin_text: 'ให้น้องไก่เหลือง ไก่เหลืองหางขาวตัวน้อยแห่งพิษณุโลก พาคุณเที่ยวครบทั้งหกสถานที่ ได้ทุกที่ ทุกเวลา',
         footer: 'ระบบนำชมเสมือนจริงมรดกโบราณสถานเมืองพิษณุโลก · มหาวิทยาลัยราชภัฏพิบูลสงคราม',
         ribbon: ['พระพุทธชินราชงามเลิศ', 'ถิ่นกำเนิดพระนเรศวร', 'สองฝั่งน่านล้วนเรือนแพ', 'หวานฉ่ำแท้กล้วยตาก', 'ถ้ำและน้ำตกหลากตระการตา'],
         year: (be) => `พ.ศ. ${be}`,
@@ -41,7 +41,7 @@ const T = {
         tl_kicker: '670 YEARS OF HISTORY', tl_title: 'A journey through time',
         stats: ['Heritage sites', 'Degrees of view', 'Languages', 'Narration clips'],
         fin_title: 'Ready to begin?',
-        fin_text: 'Let Kacha, the little war elephant of Phitsanulok, guide you through all six sites, anytime, anywhere.',
+        fin_text: 'Let Kai Lueang, the little golden rooster of Phitsanulok, guide you through all six sites, anytime, anywhere.',
         footer: 'Phitsanulok Heritage Sites Virtual Tour · Pibulsongkram Rajabhat University',
         ribbon: ['The magnificent Phra Buddha Chinnarat', 'Birthplace of King Naresuan', 'Raft houses along both banks of the Nan', 'Sweet, juicy sun-dried bananas', 'Spectacular caves and waterfalls'],
         year: (be) => `${be - 543} CE`,
@@ -66,7 +66,7 @@ const T = {
         tl_kicker: '670 YEARS OF HISTORY', tl_title: '时光之旅',
         stats: ['处遗产景点', '度全景视角', '种讲解语言', '段讲解音频'],
         fin_title: '准备好出发了吗？',
-        fin_text: '让彭世洛的小战象卡查，带你随时随地游遍六处景点。',
+        fin_text: '让彭世洛的小公鸡小黄鸡，带你随时随地游遍六处景点。',
         footer: '彭世洛文化遗产虚拟导览 · 披汶颂堪皇家大学',
         ribbon: ['成功佛庄严绝美', '纳黎萱大帝诞生地', '难河两岸水上浮屋', '香甜可口香蕉干', '洞穴瀑布壮丽多姿'],
         year: (be) => `公元${be - 543}年`,
@@ -97,7 +97,8 @@ class HomeV2 {
 
     async init() {
         try {
-            const r = await fetch('assets/data/content.json?v=' + Date.now(), { cache: 'no-store' });
+            const r = await fetch('api/tour_content.php', { cache: 'no-store' });
+            if (!r.ok) throw new Error('Tour content unavailable');
             this.content = await r.json();
         } catch (e) { this.content = null; }
 
@@ -454,7 +455,7 @@ class HomeV2 {
         requestAnimationFrame(tick);
     }
 
-    /* ---------- น้องคชา in the finale ---------- */
+    /* ---------- น้องไก่เหลือง in the finale ---------- */
 
     mountKacha() {
         const stage = document.getElementById('kachaStage');
@@ -482,7 +483,7 @@ class HomeV2 {
         }
     }
 
-    /* ---------- น้องคชา runs across the page every 10 seconds ---------- */
+    /* ---------- น้องไก่เหลือง runs across the page every 10 seconds ---------- */
 
     startRunner() {
         if (reduceMotion || typeof KACHA_SVG !== 'string' || this._runnerTimer) return;
@@ -503,9 +504,9 @@ class HomeV2 {
             if (this._anim) this._anim.pause();
             const bubble = el.querySelector('.runner-bubble');
             const lines = {
-                th: ['จั๊กจี้นะ! 😆', 'อุ๊ย! ตกใจหมดเลย', 'ฮิ ๆ ชอบจัง', 'ตู้ดดด~ 🎺', 'อย่าแกล้งช้างน้อยสิ!', 'ตู้ดดด~ ไปกัน!'],
-                en: ['That tickles! 😆', 'Whoa! You scared me', 'Hehe, I like you', 'Toot-toot! 🎺', "Don't tease the little elephant!", "Toot-toot! Let's go!"],
-                zh: ['好痒呀！😆', '哎呀！吓我一跳', '嘻嘻，好喜欢', '嘟嘟～ 🎺', '别逗小象啦！', '嘟嘟～走吧！']
+                th: ['จั๊กจี้นะ! 😆', 'อุ๊ย! ตกใจหมดเลย', 'ฮิ ๆ ชอบจัง', 'เอ้กอี้เอ้กเอ้ก~ 🐓', 'อย่าแกล้งไก่น้อยสิ!', 'เอ้กอี้เอ้กเอ้ก~ ไปกัน!'],
+                en: ['That tickles! 😆', 'Whoa! You scared me', 'Hehe, I like you', 'Cock-a-doodle-doo! 🐓', "Don't tease the little rooster!", "Cock-a-doodle-doo! Let's go!"],
+                zh: ['好痒呀！😆', '哎呀！吓我一跳', '嘻嘻，好喜欢', '喔喔喔～ 🐓', '别逗小鸡啦！', '喔喔喔～走吧！']
             }[this.lang];
             const i = Math.floor(Math.random() * lines.length);
             bubble.textContent = lines[i];
@@ -515,6 +516,10 @@ class HomeV2 {
 
             // He says the line out loud: audio/kacha/<lang>/tap_<n>.mp3 holds
             // the matching clip, in the same order as the lines above.
+            // Only the first VOICED_TAPS clips match the rooster lines; tap_4..6
+            // still say the old elephant lines, so those stay silent until
+            // they are re-recorded (then raise VOICED_TAPS to 6).
+            const VOICED_TAPS = 3;
             // Stay stopped for at least 1.4s, or until the clip has finished.
             const start = Date.now();
             let done = false;
@@ -528,23 +533,23 @@ class HomeV2 {
             };
             const afterVoice = () => setTimeout(resume, Math.max(0, 1400 - (Date.now() - start)));
             if (this._voice) this._voice.pause();
-            if (this._trumpet) this._trumpet.pause();
+            if (this._crow) this._crow.pause();
             const sayLine = () => {
                 const voice = this._voice = new Audio(`audio/kacha/${this.lang}/tap_${i + 1}.mp3`);
                 voice.addEventListener('ended', afterVoice);
                 voice.addEventListener('error', afterVoice);
                 voice.play().catch(afterVoice);
             };
-            // Elephant trumpet first (audio/kacha/trumpet.mp3), then the line.
-            // If the trumpet file is missing, go straight to the line.
+            // Rooster crow first (audio/kacha/crow.mp3), then the line.
+            // If the crow file is missing, go straight to the line.
             let spoke = false;
-            const next = () => { if (!spoke) { spoke = true; sayLine(); } };
-            const trumpet = this._trumpet = new Audio('audio/kacha/trumpet.mp3');
-            trumpet.volume = 0.8;
-            trumpet.addEventListener('ended', next);
-            trumpet.addEventListener('error', next);
-            trumpet.play().catch(next);
-            setTimeout(next, 3000);     // don't wait on a long trumpet clip
+            const next = () => { if (!spoke) { spoke = true; if (i < VOICED_TAPS) sayLine(); else afterVoice(); } };
+            const crow = this._crow = new Audio('audio/kacha/crow.mp3');
+            crow.volume = 0.8;
+            crow.addEventListener('ended', next);
+            crow.addEventListener('error', next);
+            crow.play().catch(next);
+            setTimeout(next, 3000);     // don't wait on a long crow clip
             setTimeout(resume, 8000);   // never stay stuck if a clip stalls
         };
         el.addEventListener('click', play);
