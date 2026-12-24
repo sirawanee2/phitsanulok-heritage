@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <link rel="icon" href="img/110.webp" type="image/webp">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>มรดกโบราณสถานพิษณุโลก เสมือนจริง | Phitsanulok Heritage</title>
     <meta name="description" content="ระบบนำชมเสมือนจริงมรดกโบราณสถานเมืองพิษณุโลก 360 องศา พร้อมเสียงบรรยายสามภาษา">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/guide.css?v=3">
-    <link rel="stylesheet" href="css/v2.css?v=13">
+    <link rel="stylesheet" href="css/v2.css?v=14">
 </head>
 <body class="locked">
     <!-- Shared SVG shapes: Thai arch clip + ornaments -->
@@ -87,10 +87,8 @@
         <div class="hero-inner" id="heroInner">
             <div class="eyebrow" data-t="eyebrow">VIRTUAL HERITAGE · 360°</div>
             <h1 class="hero-title" id="heroTitle">มรดกโบราณสถาน พิษณุโลก</h1>
-            <p class="hero-sub" data-t="hero_sub">ก้าวเข้าสู่ดินแดนสองแคว เมืองพระพุทธชินราชและแผ่นดินเกิดสมเด็จพระนเรศวรมหาราช มากกว่าการชม คือการได้ยืนอยู่ตรงนั้น</p>
         </div>
-        <a class="hero-360" href="#sites">
-            <span data-t="turning">ของดีอยู่ข้างล่าง เลื่อนเลย</span>
+        <a class="hero-360" href="#sites" aria-label="เลื่อนลงไปยังสถานที่">
             <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
             </svg>
@@ -115,7 +113,7 @@
     <!-- Timeline -->
     <section class="v2-section" id="timeline">
         <div class="head reveal">
-            <div class="eyebrow" data-t="tl_kicker">670 YEARS OF HISTORY</div>
+            <div class="eyebrow" data-t="tl_kicker">HISTORICAL TIMELINE</div>
             <h2 class="foil" data-t="tl_title">เส้นทางแห่งกาลเวลา</h2>
         </div>
         <div class="timeline" id="tl"></div>
@@ -128,9 +126,8 @@
 
     <!-- Finale -->
     <section class="finale">
-        <div class="kacha-stage reveal" id="kachaStage"></div>
         <h2 class="foil reveal d1" data-t="fin_title">พร้อมออกเดินทางแล้วหรือยัง</h2>
-        <p class="reveal d2" data-t="fin_text">ให้น้องไก่เหลือง ไก่เหลืองหางขาวตัวน้อยแห่งพิษณุโลก พาคุณเที่ยวครบทั้งหกสถานที่ ได้ทุกที่ ทุกเวลา</p>
+        <p class="reveal d2" data-t="fin_text">สัมผัสเรื่องราวมรดกทางวัฒนธรรมเมืองเก่าพิษณุโลกครบทั้ง 6 สถานที่ ในรูปแบบ 360 องศา ได้ทุกที่ ทุกเวลา</p>
         <div class="reveal d3" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
             <a class="btn btn-gold" id="startBtn2" href="tour.html?id=wat_phra_buddha_chinnarat&lang=th"><span data-t="start">เริ่มการนำชม</span></a>
             <a class="btn btn-ghost" href="evaluation.html" data-lang-link><span data-t="nav_eval">ประเมินผล</span></a>
@@ -140,12 +137,11 @@
     <footer class="v2-footer">
         <div class="brand"><span>PHITSANULOK HERITAGE</span></div>
         <p data-t="footer">ระบบนำชมเสมือนจริงมรดกโบราณสถานเมืองพิษณุโลก · มหาวิทยาลัยราชภัฏพิบูลสงคราม</p>
-        <p data-visit-count hidden>จำนวนครั้งเข้าชม <output></output></p>
+        <p data-visit-count hidden>เบราว์เซอร์ที่เข้าชม <output></output></p>
         <p style="margin-top:6px;opacity:.7">© 2026 Phitsanulok Heritage Sites Virtual Tour</p>
     </footer>
 
-    <script src="js/guide.js?v=3"></script>
-    <script src="js/v2.js?v=22"></script>
-    <script src="js/visits.js" defer></script>
+    <script src="js/v2.js?v=27"></script>
+    <script src="js/visits.js?v=2" defer></script>
 </body>
 </html>

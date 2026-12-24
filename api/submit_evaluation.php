@@ -23,6 +23,11 @@ require __DIR__ . '/bootstrap.php';
 apply_cors(['POST']);
 require_method('POST');
 
+$config = app_config();
+if (($config['evaluation_open'] ?? true) === false) {
+    fail(403, 'evaluation_closed');
+}
+
 if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
     fail(415, 'unsupported_media_type');
 }

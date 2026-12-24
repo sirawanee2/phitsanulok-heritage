@@ -1,3 +1,8 @@
+function escapeChapterMarkup(value) {
+    const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+    return String(value ?? '').replace(/[&<>"']/g, character => entities[character]);
+}
+
 /* ============================================
    HOME PAGE v2 — renders chapters, timeline and stats from
    content.json, plus the intro doors, 360 panning, reveal and tilt.
@@ -13,20 +18,20 @@ const T = {
         sites_kicker: 'SIX SACRED PLACES', sites_title: 'หกสถานที่ หนึ่งการเดินทาง',
         sites_desc: 'จากวิหารพระพุทธชินราชริมแม่น้ำน่าน ข้ามฝั่งสู่พระราชวังจันทน์ ดินแดนที่สมเด็จพระนเรศวรทรงประสูติ',
         chapter: 'บทที่', enter: 'เข้าชมแบบ 360°', langs3: 'บรรยาย 3 ภาษา',
-        tl_kicker: '670 YEARS OF HISTORY', tl_title: 'เส้นทางแห่งกาลเวลา',
+        tl_kicker: 'HISTORICAL TIMELINE', tl_title: 'เส้นทางแห่งกาลเวลา',
         stats: ['สถานที่สำคัญ', 'องศา มองได้รอบทิศ', 'ภาษาบรรยาย', 'คลิปเสียงบรรยาย'],
         fin_title: 'พร้อมออกเดินทางแล้วหรือยัง',
-        fin_text: 'ให้น้องไก่เหลือง ไก่เหลืองหางขาวตัวน้อยแห่งพิษณุโลก พาคุณเที่ยวครบทั้งหกสถานที่ ได้ทุกที่ ทุกเวลา',
+        fin_text: 'สัมผัสเรื่องราวมรดกทางวัฒนธรรมเมืองเก่าพิษณุโลกครบทั้ง 6 สถานที่ ในรูปแบบ 360 องศา ได้ทุกที่ ทุกเวลา',
         footer: 'ระบบนำชมเสมือนจริงมรดกโบราณสถานเมืองพิษณุโลก · มหาวิทยาลัยราชภัฏพิบูลสงคราม',
         ribbon: ['พระพุทธชินราชงามเลิศ', 'ถิ่นกำเนิดพระนเรศวร', 'สองฝั่งน่านล้วนเรือนแพ', 'หวานฉ่ำแท้กล้วยตาก', 'ถ้ำและน้ำตกหลากตระการตา'],
-        year: (be) => `พ.ศ. ${be}`,
+        year: (v) => typeof v === 'string' ? v : `พ.ศ. ${v}`,
         timeline: [
-            [1900, 'หล่อพระพุทธชินราช', 'ในรัชสมัยพระมหาธรรมราชาที่ 1 (พระยาลิไท) แห่งกรุงสุโขทัย'],
-            [2098, 'สมเด็จพระนเรศวรประสูติ', 'ณ พระราชวังจันทน์ เมืองพิษณุโลก'],
-            [2127, 'ประกาศอิสรภาพ', 'ที่เมืองแครง ไม่ขึ้นต่อกรุงหงสาวดีอีกต่อไป'],
-            [2368, 'อัญเชิญพระอัฏฐารส', 'จากวัดวิหารทองสู่วัดสระเกศ กรุงเทพฯ ในรัชกาลที่ 3'],
-            [2467, 'สร้างอาคารขุนพิเรนทรเทพ', 'ที่ทำการสำนักงานป่าไม้ภาคพิษณุโลก ในเขตพระราชวังจันทน์'],
-            [2569, 'เยือนได้ทุกที่ ทุกเวลา', 'ระบบนำชมเสมือนจริง 360° พร้อมเสียงบรรยายสามภาษา']
+            ['พุทธศตวรรษที่ 19–20', 'สร้างวัดพระศรีรัตนมหาธาตุ', 'สำนักศิลปากรที่ 6 สุโขทัยสันนิษฐานว่าสร้างขึ้นในสมัยสุโขทัย ประดิษฐานพระพุทธชินราชและพระอัฏฐารส'],
+            ['สมัยอยุธยา', 'บูรณะมหาธาตุเป็นพระปรางค์', 'เมื่อสมเด็จพระบรมไตรโลกนาถประทับที่พิษณุโลก วัดได้รับการบูรณะ ดัดแปลงมหาธาตุเป็นพระปรางค์ และปรับผังหันสู่แม่น้ำน่าน'],
+            ['สมัยรัชกาลที่ 3', 'อัญเชิญพระอัฏฐารสสู่วัดสระเกศ', 'เอกสารประวัติศาสตร์ระบุว่าพระอัฏฐารสหล่อโลหะองค์เดิมของวัดวิหารทองได้รับการอัญเชิญไปประดิษฐาน ณ วัดสระเกศ กรุงเทพมหานคร'],
+            ['พ.ศ. 2504–2505', 'สร้างและเปิดศาลสมเด็จพระนเรศวรมหาราช', 'กรมศิลปากรจัดสร้างศาลทรงไทยตรีมุขในเขตพระราชวังจันทน์เดิม พ.ศ. 2504 และประกอบพิธีเปิดศาลเมื่อ 25 มกราคม พ.ศ. 2505'],
+            ['พ.ศ. 2558', 'ประดิษฐานพระอัฏฐารสจำลอง วัดวิหารทอง', '19 ธันวาคม พ.ศ. 2558 กรมสมเด็จพระเทพฯ เสด็จฯ ทรงพระสุหร่ายพระอัฏฐารสจำลอง ภายใต้โครงการอนุรักษ์พระราชวังจันทน์'],
+            ['พ.ศ. 2565–2569', 'ดูแลพื้นที่ประวัติศาสตร์สู่การนำชมเสมือนจริง', 'การดูแลภูมิทัศน์อาคารขุนพิเรนทรเทพ พิธีวันยุทธหัตถี พ.ศ. 2569 และระบบนำชม 360° แบบเล่าเรื่องสองระดับ']
         ]
     },
     en: {
@@ -38,20 +43,20 @@ const T = {
         sites_kicker: 'SIX SACRED PLACES', sites_title: 'Six places, one journey',
         sites_desc: 'From the Chinnarat hall beside the Nan River to Chan Palace, where King Naresuan was born.',
         chapter: 'Chapter', enter: 'Enter in 360°', langs3: 'Narrated in 3 languages',
-        tl_kicker: '670 YEARS OF HISTORY', tl_title: 'A journey through time',
+        tl_kicker: 'HISTORICAL TIMELINE', tl_title: 'A journey through time',
         stats: ['Heritage sites', 'Degrees of view', 'Languages', 'Narration clips'],
         fin_title: 'Ready to begin?',
-        fin_text: 'Let Kai Lueang, the little golden rooster of Phitsanulok, guide you through all six sites, anytime, anywhere.',
+        fin_text: 'Explore all six historic heritage sites of old Phitsanulok in 360° virtual reality, anytime and anywhere.',
         footer: 'Phitsanulok Heritage Sites Virtual Tour · Pibulsongkram Rajabhat University',
         ribbon: ['The magnificent Phra Buddha Chinnarat', 'Birthplace of King Naresuan', 'Raft houses along both banks of the Nan', 'Sweet, juicy sun-dried bananas', 'Spectacular caves and waterfalls'],
-        year: (be) => `${be - 543} CE`,
+        year: (v) => typeof v === 'string' ? v : `${v - 543} CE`,
         timeline: [
-            [1900, 'Phra Buddha Chinnarat is cast', 'In the reign of King Maha Thammaracha I (Li Thai) of Sukhothai'],
-            [2098, 'King Naresuan is born', 'At Chan Palace, Phitsanulok'],
-            [2127, 'Declaration of independence', 'At Muang Khraeng, ending allegiance to Hongsawadi'],
-            [2368, 'Phra Attharos moves to Bangkok', 'From Wat Wihan Thong to Wat Saket, in the reign of King Rama III'],
-            [2467, 'Khun Phiren Thep Building built', 'As the regional forestry office, in the Chan Palace grounds'],
-            [2569, 'Visit anytime, anywhere', 'A 360° virtual tour with narration in three languages']
+            ['19th–20th B.E. C.', 'Wat Phra Si Rattana Mahathat founded', 'Likely built during the Sukhothai period, housing Phra Buddha Chinnarat and Phra Attharot'],
+            ['Ayutthaya Period', 'Restored into an Ayutthaya prang', 'Under King Borommatrailokkanat, the central monument became a prang and the temple was turned to face the Nan River'],
+            ['King Rama III', 'Original Phra Attharot moved to Wat Saket', 'Historical documents state the cast-metal Phra Attharot from Wat Wihan Thong was moved to Wat Saket in Bangkok'],
+            ['1961–1962 CE', 'Shrine of King Naresuan built & opened', 'Built by the Fine Arts Department in B.E. 2504 (1961) on the former Chan Palace site and opened on 25 January 1962'],
+            ['2015 CE', 'Phra Attharot replica at Wat Wihan Thong', 'On 19 December 2015, HRH Princess Maha Chakri Sirindhorn sprinkled ceremonial water on the replica under the Chan Palace project'],
+            ['2022–2026 CE', 'Historic preservation & 360° Virtual Tour', 'Maintenance of Khun Phirenthorathep Building, 2026 Elephant Battle Day ceremony, and two-level 360° virtual storytelling']
         ]
     },
     zh: {
@@ -63,20 +68,20 @@ const T = {
         sites_kicker: 'SIX SACRED PLACES', sites_title: '六处圣地，一段旅程',
         sites_desc: '从难河畔的成功佛殿，到纳黎萱大帝诞生的占王宫。',
         chapter: '第', enter: '进入360°实景', langs3: '三语讲解',
-        tl_kicker: '670 YEARS OF HISTORY', tl_title: '时光之旅',
+        tl_kicker: 'HISTORICAL TIMELINE', tl_title: '时光之旅',
         stats: ['处遗产景点', '度全景视角', '种讲解语言', '段讲解音频'],
         fin_title: '准备好出发了吗？',
-        fin_text: '让彭世洛的小公鸡小黄鸡，带你随时随地游遍六处景点。',
+        fin_text: '随时随地以360°全景实景，畅游彭世洛古城六处历史文化遗产景点。',
         footer: '彭世洛文化遗产虚拟导览 · 披汶颂堪皇家大学',
         ribbon: ['成功佛庄严绝美', '纳黎萱大帝诞生地', '难河两岸水上浮屋', '香甜可口香蕉干', '洞穴瀑布壮丽多姿'],
-        year: (be) => `公元${be - 543}年`,
+        year: (v) => typeof v === 'string' ? v : `公元${v - 543}年`,
         timeline: [
-            [1900, '铸造成功佛', '素可泰王朝摩诃达摩罗阇一世（立泰王）在位期间'],
-            [2098, '纳黎萱大帝诞生', '于彭世洛占王宫'],
-            [2127, '宣布独立', '于克朗城，不再臣属于勃固'],
-            [2368, '迎请阿他罗立佛', '自金殿寺迎至曼谷沙吉寺，时为拉玛三世'],
-            [2467, '坤披伦贴楼落成', '作为彭世洛区域林业办公室，位于占王宫范围内'],
-            [2569, '随时随地参观', '360°虚拟导览与三语讲解']
+            ['佛历19–20世纪', '创建大舍利寺', '推测建于素可泰时期，供奉成功佛与帕阿他罗立佛'],
+            ['大城时期', '改建为大城式主塔', '波隆摩特莱洛卡纳王驻跸彭世洛期间重修寺庙，将主塔改建为大城风格并面向难河'],
+            ['拉玛三世时期', '迎请原尊帕阿他罗立佛至沙吉寺', '历史文献记载，金殿寺原铸造金属立佛自彭世洛迎请至曼谷沙吉寺供奉'],
+            ['1961–1962年', '修建并启用纳黎萱大帝纪念祠', '泰国艺术厅于1961年在占王宫旧址兴建三翼泰式祠堂，并于1962年1月25日举行落成典礼'],
+            ['2015年', '金殿寺安放帕阿他罗立佛复制像', '2015年12月19日，诗琳通公主殿下亲临占王宫保护发展项目下的金殿寺为复制佛像洒圣水'],
+            ['2022–2026年', '历史遗址维护与360°虚拟导览', '坤披伦贴楼周边持续维护、2026年象战日纪念仪式及两级叙事360°虚拟导览系统']
         ]
     }
 };
@@ -100,7 +105,17 @@ class HomeV2 {
             const r = await fetch('api/tour_content.php', { cache: 'no-store' });
             if (!r.ok) throw new Error('Tour content unavailable');
             this.content = await r.json();
-        } catch (e) { this.content = null; }
+        } catch (error) {
+            this.content = null;
+            if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+                try {
+                    const demo = await fetch('assets/data/content.json', { cache: 'no-store' });
+                    if (demo.ok) this.content = await demo.json();
+                } catch (demoError) {
+                    console.error('Error loading local demo content:', demoError);
+                }
+            }
+        }
 
         this.render();
         this.bindLanguage();
@@ -109,7 +124,6 @@ class HomeV2 {
         this.setupPointer();
         this.setupScroll();
         this.setupDust();
-        this.mountKacha();
         this.openDoors();
     }
 
@@ -158,25 +172,25 @@ class HomeV2 {
             const kicker = this.lang === 'zh' ? `第 ${String(n).padStart(2, '0')} 章` : `${t.chapter} ${this.lang === 'th' ? thaiNum(n) : String(n).padStart(2, '0')}`;
             return `
             <section class="chapter${i % 2 ? ' flip' : ''}">
-                <div class="photo-bg" data-img="${loc.thumbnail}"></div>
+                <div class="photo-bg" data-img="${escapeChapterMarkup(loc.thumbnail)}"></div>
                 <div class="numeral" aria-hidden="true">${thaiNum(n)}</div>
                 <div class="chapter-grid">
                     <div>
                         <div class="ch-kicker reveal">${kicker}</div>
-                        <h3 class="ch-title reveal d1">${loc.name.replace(/\n/g, ' ')}</h3>
-                        <p class="ch-summary reveal d2">${loc.summary || loc.overview.text}</p>
+                        <h3 class="ch-title reveal d1">${escapeChapterMarkup(loc.name.replace(/\n/g, ' '))}</h3>
+                        <p class="ch-summary reveal d2">${escapeChapterMarkup(loc.summary || loc.overview?.text)}</p>
                         <div class="ch-meta reveal d2">
-                            ${hours ? `<span><i></i>${hours}</span>` : ''}
+                            ${hours ? `<span><i></i>${escapeChapterMarkup(hours)}</span>` : ''}
                             <span><i></i>${t.langs3}</span>
                         </div>
-                        <a class="btn btn-gold reveal d3" href="tour.html?id=${loc.id}&lang=${this.lang}">
+                        <a class="btn btn-gold reveal d3" href="tour.html?id=${encodeURIComponent(loc.id)}&lang=${encodeURIComponent(this.lang)}">
                             <span>${t.enter}</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
                         </a>
                     </div>
-                    <a class="arch reveal d1" href="tour.html?id=${loc.id}&lang=${this.lang}" aria-label="${loc.short_name}">
+                    <a class="arch reveal d1" href="tour.html?id=${encodeURIComponent(loc.id)}&lang=${encodeURIComponent(this.lang)}" aria-label="${escapeChapterMarkup(loc.short_name)}">
                         <div class="arch-inner">
-                            <div class="arch-img" style="background-image:url('${loc.thumbnail}')"></div>
+                            <div class="arch-img" data-img="${escapeChapterMarkup(/(?:^|\/)03_วัดวิหารทอง\.jpg$/i.test(loc.thumbnail) ? 'img/img_Home/วัดวิหารทอง.JPG' : loc.thumbnail)}"></div>
                             <div class="arch-glare"></div>
                             <svg class="arch-svg" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
                                 <g fill="none" stroke="url(#goldLine)" vector-effect="non-scaling-stroke">
@@ -190,6 +204,12 @@ class HomeV2 {
                 </div>
             </section>`;
         }).join('');
+        for (const element of wrap.querySelectorAll('[data-img]')) {
+            const imageUrl = new URL(element.dataset.img, window.location.href);
+            if (imageUrl.origin === window.location.origin) {
+                element.style.backgroundImage = 'url(' + JSON.stringify(imageUrl.href) + ')';
+            }
+        }
         this.setupTilt();
     }
 
@@ -268,7 +288,6 @@ class HomeV2 {
             document.body.classList.remove('locked');
             setTimeout(() => document.body.classList.add('ready'), 350);
             setTimeout(() => doors.classList.add('gone'), 1700);
-            this.startRunner();
         };
         if (reduceMotion) { open(); return; }
         const img = new Image();
@@ -282,7 +301,12 @@ class HomeV2 {
 
     // Hero slideshow photos, in order
     heroImages() {
-        return ['img/thumbs/09.jpg', 'img/113.jpg', 'img/114.jpg', 'img/thumbs/08.jpg'];
+        return [
+            'img/img_Home/ภาพพื้นหลัง1.JPG',
+            'img/img_Home/ภาพพื้นหลัง2.JPG',
+            'img/img_Home/ภาพพื้นหลัง3.JPG',
+            'img/img_Home/ภาพพื้นหลัง4.JPG'
+        ];
     }
 
     // Hero: slow cross-fading slideshow of the pre-visit photos. Small
@@ -453,159 +477,6 @@ class HomeV2 {
             requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
-    }
-
-    /* ---------- น้องไก่เหลือง in the finale ---------- */
-
-    mountKacha() {
-        const stage = document.getElementById('kachaStage');
-        if (!stage || typeof KACHA_SVG !== 'string') return;
-        stage.innerHTML = KACHA_SVG;
-        // Just for fun: a tap makes him jump and float a few hearts
-        stage.addEventListener('click', () => {
-            stage.classList.remove('hop'); void stage.offsetWidth; stage.classList.add('hop');
-            this.hearts(stage.getBoundingClientRect());
-        });
-    }
-
-    // Little hearts floating up from a box on screen
-    hearts(r) {
-        for (let i = 0; i < 6; i++) {
-            const h = document.createElement('span');
-            h.className = 'runner-heart';
-            h.textContent = i % 2 ? '✦' : '♥';
-            h.style.left = `${r.left + r.width * (0.25 + Math.random() * 0.5)}px`;
-            h.style.top = `${r.top + r.height * 0.3}px`;
-            h.style.setProperty('--dx', `${(Math.random() - 0.5) * 60}px`);
-            h.style.animationDelay = `${i * 0.06}s`;
-            document.body.appendChild(h);
-            h.addEventListener('animationend', () => h.remove());
-        }
-    }
-
-    /* ---------- น้องไก่เหลือง runs across the page every 10 seconds ---------- */
-
-    startRunner() {
-        if (reduceMotion || typeof KACHA_SVG !== 'string' || this._runnerTimer) return;
-        const el = document.createElement('div');
-        el.className = 'runner';
-        el.setAttribute('role', 'button');
-        el.setAttribute('tabindex', '0');
-        el.innerHTML = `<div class="runner-bubble"></div><div class="runner-body">${KACHA_SVG}</div>`;
-        document.body.appendChild(el);
-        this.runner = el;
-        this.runDir = 1;
-
-        // Tapped: he stops, jumps, says something cheeky, then keeps running.
-        // (No navigation; the tour is started with the buttons.)
-        const play = () => {
-            if (this._tapped || !this._running) return;
-            this._tapped = true;
-            if (this._anim) this._anim.pause();
-            const bubble = el.querySelector('.runner-bubble');
-            const lines = {
-                th: ['จั๊กจี้นะ! 😆', 'อุ๊ย! ตกใจหมดเลย', 'ฮิ ๆ ชอบจัง', 'เอ้กอี้เอ้กเอ้ก~ 🐓', 'อย่าแกล้งไก่น้อยสิ!', 'เอ้กอี้เอ้กเอ้ก~ ไปกัน!'],
-                en: ['That tickles! 😆', 'Whoa! You scared me', 'Hehe, I like you', 'Cock-a-doodle-doo! 🐓', "Don't tease the little rooster!", "Cock-a-doodle-doo! Let's go!"],
-                zh: ['好痒呀！😆', '哎呀！吓我一跳', '嘻嘻，好喜欢', '喔喔喔～ 🐓', '别逗小鸡啦！', '喔喔喔～走吧！']
-            }[this.lang];
-            const i = Math.floor(Math.random() * lines.length);
-            bubble.textContent = lines[i];
-            bubble.classList.add('show');
-            el.classList.add('tapped');
-            this.hearts(el.getBoundingClientRect());
-
-            // He says the line out loud: audio/kacha/<lang>/tap_<n>.mp3 holds
-            // the matching clip, in the same order as the lines above.
-            // Only the first VOICED_TAPS clips match the rooster lines; tap_4..6
-            // still say the old elephant lines, so those stay silent until
-            // they are re-recorded (then raise VOICED_TAPS to 6).
-            const VOICED_TAPS = 3;
-            // Stay stopped for at least 1.4s, or until the clip has finished.
-            const start = Date.now();
-            let done = false;
-            const resume = () => {
-                if (done) return;
-                done = true;
-                el.classList.remove('tapped');
-                bubble.classList.remove('show');
-                this._tapped = false;
-                if (this._anim) this._anim.play();
-            };
-            const afterVoice = () => setTimeout(resume, Math.max(0, 1400 - (Date.now() - start)));
-            if (this._voice) this._voice.pause();
-            if (this._crow) this._crow.pause();
-            const sayLine = () => {
-                const voice = this._voice = new Audio(`audio/kacha/${this.lang}/tap_${i + 1}.mp3`);
-                voice.addEventListener('ended', afterVoice);
-                voice.addEventListener('error', afterVoice);
-                voice.play().catch(afterVoice);
-            };
-            // Rooster crow first (audio/kacha/crow.mp3), then the line.
-            // If the crow file is missing, go straight to the line.
-            let spoke = false;
-            const next = () => { if (!spoke) { spoke = true; if (i < VOICED_TAPS) sayLine(); else afterVoice(); } };
-            const crow = this._crow = new Audio('audio/kacha/crow.mp3');
-            crow.volume = 0.8;
-            crow.addEventListener('ended', next);
-            crow.addEventListener('error', next);
-            crow.play().catch(next);
-            setTimeout(next, 3000);     // don't wait on a long crow clip
-            setTimeout(resume, 8000);   // never stay stuck if a clip stalls
-        };
-        el.addEventListener('click', play);
-        el.addEventListener('keydown', (e) => { if (e.key === 'Enter') play(); });
-
-        // first run 10s after arriving; each next run 10s after the previous one ends
-        this._runnerTimer = setTimeout(() => this.runOnce(), 10000);
-    }
-
-    runOnce() {
-        const el = this.runner;
-        if (!el || this._running) return;
-        if (document.hidden) { this._runnerTimer = setTimeout(() => this.runOnce(), 10000); return; }
-        this._running = true;
-
-        const dir = this.runDir; this.runDir *= -1;          // alternate sides
-        const w = el.offsetWidth || 110;
-        const from = dir > 0 ? -w - 20 : innerWidth + 20;
-        const to = dir > 0 ? innerWidth + 20 : -w - 20;
-        const dur = Math.max(8000, Math.min(13000, innerWidth * 8));   // slow, relaxed stroll
-        el.style.setProperty('--dir', dir);
-        el.classList.add('on');
-
-        const lines = {
-            th: ['ตามผมมาเลย!', 'มาเที่ยวกันเถอะ!', 'ตู้ดดด~ ไปกัน!', 'เที่ยวครบ 6 ที่หรือยัง?'],
-            en: ['Follow me!', "Let's explore!", 'Toot-toot! Come on!', 'Seen all 6 sites yet?'],
-            zh: ['跟我来！', '一起出发吧！', '嘟嘟～走吧！', '六个景点都逛了吗？']
-        }[this.lang];
-        const bubble = el.querySelector('.runner-bubble');
-        bubble.textContent = lines[Math.floor(Math.random() * lines.length)];
-        setTimeout(() => bubble.classList.add('show'), dur * 0.25);
-        setTimeout(() => bubble.classList.remove('show'), dur * 0.75);
-
-        // dust puffs left behind the feet
-        const puffs = this._puffs = setInterval(() => {
-            if (this._tapped) return;
-            const r = el.getBoundingClientRect();
-            const p = document.createElement('span');
-            p.className = 'runner-puff';
-            p.style.left = `${r.left + r.width / 2 - dir * r.width * 0.3}px`;
-            p.style.top = `${r.bottom - 14}px`;
-            p.style.setProperty('--dx', `${-dir * (14 + Math.random() * 16)}px`);
-            document.body.appendChild(p);
-            p.addEventListener('animationend', () => p.remove());
-        }, 260);
-
-        const anim = this._anim = el.animate(
-            [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
-            { duration: dur, easing: 'linear' });
-        anim.onfinish = () => {
-            clearInterval(puffs);
-            el.classList.remove('on');
-            bubble.classList.remove('show');
-            this._running = false;
-            this._runnerTimer = setTimeout(() => this.runOnce(), 10000);
-        };
     }
 }
 

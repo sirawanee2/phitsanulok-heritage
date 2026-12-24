@@ -43,6 +43,14 @@ CREATE TABLE IF NOT EXISTS tour_place_info (
     FOREIGN KEY (location_id) REFERENCES tour_locations(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS tour_location_workflow (
+    location_id VARCHAR(80) NOT NULL PRIMARY KEY,
+    is_public BOOLEAN NOT NULL DEFAULT TRUE,
+    reviewer VARCHAR(160) NULL,
+    reviewed_at DATETIME NULL,
+    FOREIGN KEY (location_id) REFERENCES tour_locations(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS tour_narrations (
     location_id VARCHAR(80) NOT NULL,
     lang ENUM('th','en','zh') NOT NULL,
@@ -59,6 +67,13 @@ CREATE TABLE IF NOT EXISTS tour_narrations (
 CREATE TABLE IF NOT EXISTS site_visits (
     id CHAR(36) NOT NULL PRIMARY KEY,
     visited_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS site_visitors (
+    visitor_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+    first_seen_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    last_seen_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY idx_site_visitors_last_seen (last_seen_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 2) One row per submitted questionnaire ----------------------
@@ -110,19 +125,32 @@ GROUP BY dimension_id, question_no
 ORDER BY FIELD(dimension_id, 'accessibility', 'content', 'narrative'), question_no;
 
 CREATE OR REPLACE VIEW v_dimension_summary AS
-SELECT dimension_id,
-       COUNT(DISTINCT evaluation_id) AS respondents,
-       ROUND(AVG(score), 2)          AS mean,
-       ROUND(STDDEV_SAMP(score), 2)  AS sd
-FROM evaluation_scores
+SELECT dimension_id, COUNT(*) AS respondents,
+       ROUND(AVG(respondent_mean), 2) AS mean,
+       ROUND(STDDEV_SAMP(respondent_mean), 2) AS sd
+FROM (
+    SELECT evaluation_id, dimension_id, AVG(score) AS respondent_mean
+    FROM evaluation_scores
+    WHERE dimension_id IN ('accessibility', 'content', 'narrative') AND question_no BETWEEN 1 AND 5
+    GROUP BY evaluation_id, dimension_id
+    HAVING COUNT(*) = 5
+) AS respondent_dimensions
 GROUP BY dimension_id
 ORDER BY FIELD(dimension_id, 'accessibility', 'content', 'narrative');
 
 CREATE OR REPLACE VIEW v_overall_summary AS
-SELECT (SELECT COUNT(*) FROM evaluations)                   AS respondents,
+SELECT (SELECT COUNT(*) FROM evaluations) AS respondents,
        (SELECT COUNT(*) FROM evaluations WHERE feedback <> '') AS with_feedback,
-       (SELECT ROUND(AVG(score), 2) FROM evaluation_scores)  AS mean,
-       (SELECT ROUND(STDDEV_SAMP(score), 2) FROM evaluation_scores) AS sd;
+       COUNT(*) AS scored_respondents,
+       ROUND(AVG(respondent_mean), 2) AS mean,
+       ROUND(STDDEV_SAMP(respondent_mean), 2) AS sd
+FROM (
+    SELECT evaluation_id, AVG(score) AS respondent_mean
+    FROM evaluation_scores
+    WHERE dimension_id IN ('accessibility', 'content', 'narrative') AND question_no BETWEEN 1 AND 5
+    GROUP BY evaluation_id
+    HAVING COUNT(*) = 15
+) AS respondent_totals;
 
 CREATE OR REPLACE VIEW v_respondents_by_role AS
 SELECT role_key, COUNT(*) AS respondents

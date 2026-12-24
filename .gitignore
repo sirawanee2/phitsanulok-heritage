@@ -6,4 +6,29 @@ img/img_5/
 # Real database settings for the evaluation API (copy from api/config.example.php)
 api/config.php
 media/uploads/
+audio/narration-preview/
 legacy-evaluations*.json
+
+# Local deployment inputs and generated evidence
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.sql.gz
+*.dump.sql
+*.backup.sql
+research-seed/
+preapproval-evidence/
+
+# Google Cloud credentials and private TTS cache (never commit)
+*service-account*.json
+*credentials*.json
+google-tts-*.json
+tts-cache/
+
+# Unused raw camera photos, editor settings, and local drafts
+img/img_Home/DSC_*.JPG
+.vscode/
+.claude/
+narration-expert-th-en.docx

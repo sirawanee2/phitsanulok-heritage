@@ -7,44 +7,33 @@ if (PHP_SAPI !== 'cli') {
 }
 require __DIR__ . '/../api/bootstrap.php';
 
-$content = json_decode(file_get_contents(__DIR__ . '/../assets/data/content.json'), true, 512, JSON_THROW_ON_ERROR);
+require __DIR__ . '/tour_seed.php';
+if (($argv[1] ?? '') === 'tour') {
+    if (!in_array(count($argv), [4, 5], true) || (isset($argv[4]) && $argv[4] !== '--apply')) {
+        fwrite(STDERR, "Usage: php database/import.php tour demo|research /private/manifest.json [--apply]\n");
+        exit(2);
+    }
+    try {
+        echo json_encode(seed_tour($argv[2], $argv[3], ($argv[4] ?? '') === '--apply'), JSON_THROW_ON_ERROR) . PHP_EOL;
+    } catch (Throwable $error) {
+        fwrite(STDERR, $error->getMessage() . PHP_EOL);
+        exit(1);
+    }
+    exit;
+}
+
+if (($argv[1] ?? '') !== 'reviews' || (app_config()['allow_legacy_review_import'] ?? false) !== true
+    || !preg_match('/^legacy_review_test_[a-z0-9_]+$/D', app_config()['db']['name'] ?? '')
+    || (app_config()['db']['host'] ?? '') !== '127.0.0.1'
+    || (int) (app_config()['db']['port'] ?? 0) !== 33317) {
+    fwrite(STDERR, "Legacy reviews require a separately enabled legacy-review test schema.\n");
+    exit(2);
+}
+
 $pdo = db();
 $pdo->beginTransaction();
 try {
-    if (($argv[1] ?? '') === 'tour') {
-        $point = $pdo->prepare('INSERT INTO tour_locations VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = id');
-        $place = $pdo->prepare('INSERT INTO tour_place_info VALUES (?, ?) ON DUPLICATE KEY UPDATE location_id = location_id');
-        $translation = $pdo->prepare('INSERT INTO tour_translations VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE location_id = location_id');
-        $narration = $pdo->prepare('INSERT INTO tour_narrations VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE location_id = location_id');
-        foreach ($content['th']['locations'] as $order => $row) {
-            $image = $row['image_360'];
-            $hd = str_replace('/pano/', '/pano_hd/', $image);
-            if ($hd === $image || !is_file(__DIR__ . '/../' . $hd)) {
-                $hd = null;
-            }
-            $point->execute([$row['id'], $order, $image, $hd, $row['thumbnail'], $row['sky_rotation'] ?? 0]);
-            $place->execute([$row['id'], json_encode($content['site_info']['places'][$row['id']] ?? [], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)]);
-        }
-        foreach (SUPPORTED_LANGS as $lang) {
-            foreach ($content[$lang]['locations'] as $row) {
-                $id = $row['id'];
-                $details = array_diff_key($row, array_flip([
-                    'id', 'name', 'short_name', 'summary', 'image_360', 'thumbnail',
-                    'sky_rotation', 'audio', 'overview', 'deep_dive',
-                ]));
-                $translation->execute([$id, $lang, $row['name'], $row['short_name'], $row['summary'], json_encode($details, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)]);
-                foreach (['overview', 'deep_dive'] as $layer) {
-                    $script = $row[$layer];
-                    $audio = 'audio/' . $lang . '/' . ($row['audio'][$layer] ?? ($id . '_' . $layer . '.mp3'));
-                    if (!is_file(__DIR__ . '/../' . $audio)) {
-                        throw new RuntimeException('Missing narration file for ' . $id . '/' . $lang . '/' . $layer);
-                    }
-                    $narration->execute([$id, $lang, $layer, $script['title'], $script['duration'], $script['text'], $script['audio_text'] ?? '', $audio]);
-                }
-            }
-        }
-        $message = 'Tour content initialized.';
-    } elseif (($argv[1] ?? '') === 'reviews' && isset($argv[2]) && is_file($argv[2])) {
+    if (isset($argv[2]) && is_file($argv[2])) {
         $legacyRows = json_decode(file_get_contents($argv[2]), true, 512, JSON_THROW_ON_ERROR);
         if (!is_array($legacyRows) || !array_is_list($legacyRows)) {
             throw new RuntimeException('Expected a JSON array from the legacy export.');

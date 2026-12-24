@@ -69,8 +69,10 @@ class TourController {
         this.renderSceneSelector();
         this.setupSitePanel();
         this.setupUI();
-        this.setupSpeech();
-        if (window.MascotGuide) this.guide = new MascotGuide(this);
+        if (window.MascotGuide) {
+            this.guide = new MascotGuide(this);
+            window.tourAudioPreview?.setTalkingHandler(on => this.guide?.setTalking(on));
+        }
         this.loadLocation(this.currentLocationId);
     }
 
@@ -82,19 +84,31 @@ class TourController {
         const data = this.content[this.currentLang];
         if (!data) return;
 
-        selector.innerHTML = data.locations.map(loc => `
-            <div class="scene-thumb${loc.id === this.currentLocationId ? ' active' : ''}" data-location="${loc.id}" title="${loc.short_name}">
-                <img src="${loc.thumbnail}" alt="${loc.short_name}">
-            </div>
-        `).join('');
-
-        selector.querySelectorAll('.scene-thumb').forEach(thumb => {
-            thumb.addEventListener('click', (e) => {
-                const location = e.currentTarget.dataset.location;
-                this.loadLocation(location);
+        selector.replaceChildren(...data.locations.map(loc => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'scene-thumb';
+            button.dataset.location = loc.id;
+            button.title = loc.short_name;
+            button.setAttribute('aria-label', loc.short_name || loc.name || loc.id);
+            const active = loc.id === this.currentLocationId;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+            const image = document.createElement('img');
+            const url = new URL(loc.thumbnail, window.location.href);
+            if (url.origin === window.location.origin) image.src = url.href;
+            image.alt = '';
+            button.append(image);
+            button.addEventListener('click', () => this.loadLocation(loc.id));
+            button.addEventListener('keydown', event => {
+                if (event.key !== ' ' && event.key !== 'Spacebar') return;
+                event.preventDefault();
+                if (!event.repeat) button.click();
             });
-        });
+            return button;
+        }));
     }
+
 
     getUrlParams() {
         const params = new URLSearchParams(window.location.search);
@@ -108,6 +122,17 @@ class TourController {
             if (!response.ok) throw new Error('Tour content unavailable');
             this.content = await response.json();
         } catch (error) {
+            if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+                try {
+                    const demo = await fetch('assets/data/content.json', { cache: 'no-store' });
+                    if (demo.ok) {
+                        this.content = await demo.json();
+                        return;
+                    }
+                } catch (demoError) {
+                    console.error('Error loading local demo content:', demoError);
+                }
+            }
             console.error('Error loading content:', error);
         }
     }
@@ -137,28 +162,24 @@ class TourController {
         });
 
         // Speak button
-        const speakBtn = document.querySelector('.btn-speak');
+        const speakBtn = document.querySelector('.btn-speak:not([data-audio-main])');
         if (speakBtn) {
             speakBtn.addEventListener('click', () => this.toggleSpeech());
         }
 
-        // Scene thumbnails
-        document.querySelectorAll('.scene-thumb').forEach(thumb => {
-            thumb.addEventListener('click', (e) => {
-                const location = e.currentTarget.dataset.location;
-                this.loadLocation(location);
-            });
-        });
 
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
             if (e.key === '1') this.switchLayer('overview');
             if (e.key === '2') this.switchLayer('deep_dive');
-            if (e.key === ' ') {
+            if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A') {
                 e.preventDefault();
                 this.toggleSpeech();
             }
             if (e.key === 'Escape') {
+                this.stopSpeech();
                 window.location.href = `index.html?lang=${this.currentLang}`;
             }
         });
@@ -181,7 +202,7 @@ class TourController {
         }
     }
 
-    // Switch language without leaving the scene: same place and layer,
+    // Keep the place and layer when switching language.,
     // and the narration restarts in the new language
     setLanguage(lang) {
         if (!this.content || !this.content[lang] || lang === this.currentLang) return;
@@ -241,7 +262,7 @@ class TourController {
     setSpeakingUI(on) {
         this.isSpeaking = on;
         this.guide?.setTalking(on);
-        const btn = document.querySelector('.btn-speak');
+        const btn = document.querySelector('.btn-speak:not([data-audio-main])');
         if (!btn) return;
         btn.classList.toggle('speaking', on);
         const span = btn.querySelector('span');
@@ -349,6 +370,7 @@ class TourController {
         // Update active thumbnail
         document.querySelectorAll('.scene-thumb').forEach(t => {
             t.classList.toggle('active', t.dataset.location === locationId);
+            t.setAttribute('aria-pressed', String(t.dataset.location === locationId));
         });
 
         // Refresh the left-hand site info panel (hours, sacred days, route map)
@@ -357,12 +379,7 @@ class TourController {
         this.renderSitePanel(location);
         this.guide?.arrive(location);
 
-        // Auto-play the brief overview narration on arrival. This is not a
-        // direct user click, so browsers may block it (no prior interaction
-        // on this page) — startSpeech()/startBrowserSpeech() already fail
-        // silently in that case, and the visitor can still press "play" or
-        // switch to "เจาะลึก" (deep dive) themselves at any time.
-        this.startSpeech();
+        // Narration starts only after an explicit choice when streaming is available.
 
         // Update URL
         const url = new URL(window.location);
@@ -788,28 +805,21 @@ class TourController {
         const layer = this.currentLayer === 'overview' ? location.overview : location.deep_dive;
 
         const content = document.querySelector('.info-content');
-        if (content) {
-            content.style.opacity = '0';
-            setTimeout(() => {
-                content.textContent = layer.text;
-                content.style.opacity = '1';
-            }, 200);
-        }
-
-        const duration = document.querySelector('.duration-badge span');
-        if (duration) duration.textContent = layer.duration;
-
-        // Replace the hand-typed duration with the narration file's real
-        // length, so the badge stays right whenever the audio is re-recorded
-        const audioPath = this.audioPathFor(location, this.currentLayer);
-        this._durationKey = audioPath;
-        const probe = new Audio();
-        probe.preload = 'metadata';
-        probe.addEventListener('loadedmetadata', () => {
-            if (this._durationKey !== audioPath || !isFinite(probe.duration) || !duration) return;
-            duration.textContent = this.formatDuration(probe.duration);
-        });
-        probe.src = audioPath;
+        const status = document.querySelector('.narration-status');
+        const messages = {
+            th: 'กำลังเตรียมบทบรรยายภาษาไทย',
+            en: 'English narration is under language review.',
+            zh: '简体中文讲解稿正在进行语言审核。'
+        }[this.currentLang] || '';
+        const readyLangs = Array.isArray(this.content.ready_narration_langs)
+            ? this.content.ready_narration_langs
+            : (this.content.thai_narration_ready === true ? ['th', ...(this.content.english_narration_ready === true ? ['en'] : [])] : ['th', 'en']);
+        const textReady = readyLangs.includes(this.currentLang) && Boolean(layer?.text);
+        if (content) content.textContent = textReady ? layer.text : messages;
+        if (status) status.textContent = '';
+        const audioUrl = textReady ? (layer?.audio_url || '') : '';
+        const duration = textReady ? (layer?.duration || '') : '';
+        window.tourAudioPreview?.setNarration(location.id, this.currentLang, this.currentLayer, textReady ? layer.text : '', audioUrl, duration);
 
         // Update tab labels
         const data = this.content[this.currentLang];
@@ -854,11 +864,11 @@ class TourController {
     }
 
     switchLayer(layer) {
+        this.stopSpeech();
         this.currentLayer = layer;
         const location = this.getCurrentLocation();
         if (location) {
             this.updateInfoPanel(location);
-            this.stopSpeech();
         }
     }
 
@@ -869,10 +879,8 @@ class TourController {
     }
 
     toggleSpeech() {
-        if (this.isSpeaking) {
-            this.pauseSpeech();
-        } else {
-            this.startSpeech();
+        if (window.tourAudioPreview) {
+            window.tourAudioPreview.toggle();
         }
     }
 
@@ -914,7 +922,7 @@ class TourController {
 
         this.currentAudio.addEventListener('playing', () => {
             this.isSpeaking = true;
-            const btn = document.querySelector('.btn-speak');
+            const btn = document.querySelector('.btn-speak:not([data-audio-main])');
             if (btn) {
                 btn.classList.add('speaking');
                 const span = btn.querySelector('span');
@@ -924,7 +932,7 @@ class TourController {
 
         this.currentAudio.addEventListener('ended', () => {
             this.isSpeaking = false;
-            const btn = document.querySelector('.btn-speak');
+            const btn = document.querySelector('.btn-speak:not([data-audio-main])');
             if (btn) {
                 btn.classList.remove('speaking');
                 const span = btn.querySelector('span');
@@ -1029,6 +1037,7 @@ class TourController {
     // layer (a different clip should never "resume" as if it were this one)
     // and on page unload.
     stopSpeech() {
+        window.tourAudioPreview?.stop();
         clearInterval(this._resumeTimer);
         this.speechKey = null;
         if (this.currentAudio) {
@@ -1057,7 +1066,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.tourController = new TourController();
 });
 
-// Handle page unload
+// Handle page unload / hide (desktop + mobile Safari)
+window.addEventListener('pagehide', () => {
+    if (window.tourController) {
+        window.tourController.stopSpeech();
+    }
+});
 window.addEventListener('beforeunload', () => {
     if (window.tourController) {
         window.tourController.stopSpeech();

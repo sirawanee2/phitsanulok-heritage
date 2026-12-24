@@ -38,7 +38,7 @@ set_error_handler(function (int $severity, string $message, string $file, int $l
 });
 
 set_exception_handler(function (Throwable $e): void {
-    error_log(LOG_PREFIX . $e);
+    error_log(LOG_PREFIX . 'Unhandled request failure: ' . get_class($e));
     if (!headers_sent()) {
         fail(500, 'server_error');
     }
@@ -121,7 +121,7 @@ function db(): PDO
         ]);
         $pdo->exec("SET time_zone = '+00:00'");     // store and read every time in UTC
     } catch (PDOException $e) {
-        error_log(LOG_PREFIX . 'database connection failed: ' . $e->getMessage());
+        error_log(LOG_PREFIX . 'Database connection unavailable');
         fail(503, 'database_unavailable');
     }
     return $pdo;

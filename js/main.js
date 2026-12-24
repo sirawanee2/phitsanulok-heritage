@@ -13,7 +13,6 @@ class ChanPalaceApp {
         this.setupLoading();
         await this.loadContent();
         this.setupParticles();
-        this.setupHeroSlideshow();
         this.setupNavigation();
         this.setupLanguageSwitch();
         this.renderLocations();
@@ -146,40 +145,6 @@ class ChanPalaceApp {
                 animate();
             }
         });
-    }
-
-    // Cross-fade the hero background through the given images, one every 5 seconds
-    setupHeroSlideshow() {
-        const images = [
-            'img/113.jpg',
-            'img/114.jpg',
-            'img/115.jpg'
-        ];
-
-        const layerA = document.getElementById('heroBgA');
-        const layerB = document.getElementById('heroBgB');
-        if (!layerA || !layerB || images.length === 0) return;
-
-        let index = 0;
-        let showingA = true;
-
-        // Show the first image immediately
-        layerA.style.backgroundImage = `url('${images[0]}')`;
-        layerA.classList.add('active');
-
-        if (images.length === 1) return;
-
-        setInterval(() => {
-            index = (index + 1) % images.length;
-            const nextLayer = showingA ? layerB : layerA;
-            const currentLayer = showingA ? layerA : layerB;
-
-            nextLayer.style.backgroundImage = `url('${images[index]}')`;
-            nextLayer.classList.add('active');
-            currentLayer.classList.remove('active');
-
-            showingA = !showingA;
-        }, 5000);
     }
 
     setupNavigation() {

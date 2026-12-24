@@ -1,7 +1,7 @@
-# Only the two endpoints may be called from a browser.
+# Keep PHP includes and configuration private.
 # bootstrap.php and the config files are included by PHP, never served.
 Options -Indexes
 
-<FilesMatch "^(bootstrap|config|config\.example)\.php$">
+<FilesMatch "^(bootstrap|admin_workflow|content_revision|experimental_publication_policy|thai_master_revisions|tts_support|config|config\.example)\.php$">
     Require all denied
 </FilesMatch>

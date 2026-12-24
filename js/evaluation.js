@@ -5,50 +5,25 @@
 
 const ROLE_KEYS = ['tourist', 'student', 'public', 'expert'];
 const MESSAGES = {
-    th: { save: 'บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง', load: 'โหลดผลประเมินไม่สำเร็จ กรุณาลองอีกครั้ง', mean: 'ค่าเฉลี่ยของคุณ' },
-    en: { save: 'Could not save. Please try again.', load: 'Could not load results. Please try again.', mean: 'Your average' },
-    zh: { save: '无法保存，请重试。', load: '无法加载结果，请重试。', mean: '您的平均分' }
+    th: { save: 'บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง', mean: 'ค่าเฉลี่ยของคุณ', home: 'กลับหน้าหลัก' },
+    en: { save: 'Could not save. Please try again.', mean: 'Your average', home: 'Back to Home' },
+    zh: { save: '无法保存，请重试。', mean: '您的平均分', home: '返回首页' }
 };
 
 class EvaluationSystem {
     constructor() {
         this.currentLang = 'th';
         this.content = null;
-        this.summary = null;
         this.submitting = false;
-        this.currentTab = 'questionnaire';
         this.init();
     }
 
     async init() {
         await this.loadContent();
         this.setupLanguage();
-        if (window.EvalGuide) this.guide = new EvalGuide(this);
         this.renderHero();
-        this.renderTabs();
         this.renderContent();
         this.setupNavigation();
-    }
-
-    async loadResponses() {
-        this.resultsRequest?.abort();
-        const request = new AbortController();
-        this.resultsRequest = request;
-        this.summary = null;
-        this.resultsError = false;
-        this.renderContent();
-        try {
-            const res = await fetch('api/get_evaluations.php', { signal: request.signal });
-            const result = await res.json();
-            if (request.signal.aborted) return;
-            if (!res.ok || !result.success || !result.summary) throw new Error('Results unavailable');
-            this.summary = result.summary;
-        } catch (error) {
-            if (request.signal.aborted) return;
-            this.resultsError = true;
-            console.error(error);
-        }
-        if (this.currentTab === 'results') this.renderContent();
     }
 
     async loadContent() {
@@ -86,7 +61,6 @@ class EvaluationSystem {
         // every same-tick click handler, regardless of listener attach order.
         setTimeout(() => this.renderHero(), 0);
         this.renderContent();
-        this.renderTabs();
     }
 
     renderHero() {
@@ -106,49 +80,12 @@ class EvaluationSystem {
         });
     }
 
-    renderTabs() {
-        const data = this.content?.evaluation?.[this.currentLang];
-        if (!data) return;
-
-        const tabsContainer = document.querySelector('.eval-tabs');
-        if (!tabsContainer) return;
-
-        tabsContainer.innerHTML = Object.entries(data.tabs).map(([key, label]) => `
-            <button class="eval-tab ${this.currentTab === key ? 'active' : ''}" data-tab="${key}">
-                ${label}
-            </button>
-        `).join('');
-
-        tabsContainer.querySelectorAll('.eval-tab').forEach(tab => {
-            tab.addEventListener('click', (e) => {
-                this.openTab(e.currentTarget.dataset.tab);
-            });
-        });
-    }
-
-    openTab(tab) {
-        if (this.submitting) return;
-        this.currentTab = tab;
-        this.renderTabs();
-        if (tab === 'results') this.loadResponses();
-        else this.renderContent();
-    }
-
     renderContent() {
         const container = document.querySelector('.eval-content');
         if (!container || !this.content) return;
 
         container.innerHTML = '';
-
-        switch (this.currentTab) {
-            case 'questionnaire':
-                this.renderQuestionnaire(container);
-                break;
-            case 'results':
-                this.renderResults(container);
-                break;
-        }
-        this.guide?.onRender(this.currentTab);
+        this.renderQuestionnaire(container);
     }
 
     renderQuestionnaire(container) {
@@ -287,15 +224,10 @@ class EvaluationSystem {
             <div class="success-icon">✓</div>
             <h4>${data.form.success}</h4>
             <p>${messages.mean} ${this.calculatePersonalMean(scores).toFixed(2)}</p>
-            <button type="button" class="view-results-btn">${data.tabs.results}</button>
+            <a href="index.html?lang=${this.currentLang}" class="view-results-btn" style="display:inline-block;text-decoration:none">${messages.home}</a>
         `;
         form.innerHTML = '';
         form.appendChild(successMsg);
-        successMsg.querySelector('button').addEventListener('click', () => {
-            this.openTab('results');
-            window.scrollTo(0, 0);
-        });
-        this.guide?.celebrate();
     }
 
     calculatePersonalMean(scores) {
@@ -304,93 +236,6 @@ class EvaluationSystem {
             arr.forEach(s => { total += s; count++; });
         });
         return total / count;
-    }
-
-    renderResults(container) {
-        const data = this.content.evaluation[this.currentLang];
-        const stats = this.summary;
-        if (this.resultsError) {
-            const retry = document.createElement('button');
-            retry.type = 'button';
-            retry.className = 'view-results-btn';
-            retry.textContent = MESSAGES[this.currentLang].load;
-            retry.addEventListener('click', () => this.loadResponses());
-            container.appendChild(retry);
-            return;
-        }
-
-        if (!stats) {
-            container.innerHTML = `
-                <div class="results-container">
-                    <div class="reviews-section">
-                        <p class="reviews-empty">
-                            <span class="reviews-loading-spinner"></span>
-                            ${data.results.reviews_loading}
-                        </p>
-                    </div>
-                </div>
-            `;
-            return;
-        }
-
-        if (stats.total === 0) {
-            container.innerHTML = `
-                <div class="results-container">
-                    <div class="reviews-section">
-                        <h4>${data.results.reviews_title}</h4>
-                        <p class="reviews-empty">${data.results.reviews_empty}</p>
-                    </div>
-                </div>
-            `;
-            return;
-        }
-
-        const interpretation = this.getInterpretation(stats.overall_mean);
-
-        let html = `
-            <div class="results-container">
-                <div class="results-header">
-                    <h3>${data.results.interpretation}</h3>
-                    <div class="overall-score">
-                        <div class="score-circle">
-                            <span class="score-value">${stats.overall_mean.toFixed(2)}</span>
-                            <span class="score-max">/5.00</span>
-                        </div>
-                        <div class="score-label">${interpretation}</div>
-                    </div>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon">👥</div>
-                        <div class="stat-value">${stats.total}</div>
-                        <div class="stat-label">${data.results.total_samples}</div>
-                    </div>
-                    <div class="stat-card highlight">
-                        <div class="stat-icon">📊</div>
-                        <div class="stat-value">${stats.overall_mean.toFixed(2)}</div>
-                        <div class="stat-label">${data.results.overall_mean}</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">💬</div>
-                        <div class="stat-value">${stats.feedback_count}</div>
-                        <div class="stat-label">${data.results.feedback_count}</div>
-                    </div>
-                </div>
-
-            </div>
-        `;
-
-        container.innerHTML = html;
-    }
-
-    getInterpretation(mean) {
-        const data = this.content.evaluation[this.currentLang];
-        if (mean >= 4.51) return data.results.criteria["4.51-5.00"];
-        if (mean >= 3.51) return data.results.criteria["3.51-4.50"];
-        if (mean >= 2.51) return data.results.criteria["2.51-3.50"];
-        if (mean >= 1.51) return data.results.criteria["1.51-2.50"];
-        return data.results.criteria["1.00-1.50"];
     }
 }
 

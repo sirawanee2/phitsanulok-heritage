@@ -16,17 +16,13 @@ require_method('GET');
 
 $pdo = db();
 
-$summary = $pdo->query(
-    "SELECT (SELECT COUNT(*) FROM evaluations)                       AS total,
-            (SELECT COUNT(*) FROM evaluations WHERE feedback <> '')  AS feedback_count,
-            (SELECT AVG(score) FROM evaluation_scores)               AS overall_mean"
-)->fetch();
+$summary = $pdo->query("SELECT respondents AS total, with_feedback AS feedback_count, mean AS overall_mean FROM v_overall_summary")->fetch();
 
 json_response(200, [
     'success' => true,
     'summary' => [
         'total'          => (int) $summary['total'],
         'feedback_count' => (int) $summary['feedback_count'],
-        'overall_mean'   => $summary['overall_mean'] === null ? 0 : round((float) $summary['overall_mean'], 2),
+        'overall_mean'   => $summary['overall_mean'] === null ? null : round((float) $summary['overall_mean'], 2),
     ],
 ]);
