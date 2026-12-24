@@ -4,7 +4,7 @@
  *
  * Body:
  * {"submission_id": "<UUID made once per form>",
- *  "name": "optional", "role_key": "tourist|student|public|expert",
+ *  "name": "optional",
  *  "lang": "th|en|zh", "feedback": "optional",
  *  "client_timestamp": "2026-11-11T08:30:00.000Z",          (optional)
  *  "scores": {"accessibility": [1-5 x5], "content": [...], "narrative": [...]}}
@@ -74,7 +74,7 @@ if ($name === null || mb_strlen($name) > NAME_MAX) {
 }
 
 $roleKey = $input['role_key'] ?? null;
-if (!in_array($roleKey, ROLE_KEYS, true)) {
+if ($roleKey !== null && !in_array($roleKey, ROLE_KEYS, true)) {
     $errors[] = 'role_key';
 }
 

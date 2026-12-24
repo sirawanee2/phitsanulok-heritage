@@ -3,7 +3,6 @@
    CHAN PALACE VIRTUAL TOUR - EVALUATION JS
    ============================================ */
 
-const ROLE_KEYS = ['tourist', 'student', 'public', 'expert'];
 const MESSAGES = {
     th: { save: 'บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง', mean: 'ค่าเฉลี่ยของคุณ', home: 'กลับหน้าหลัก' },
     en: { save: 'Could not save. Please try again.', mean: 'Your average', home: 'Back to Home' },
@@ -68,6 +67,7 @@ class EvaluationSystem {
         if (!data) return;
         const titleEl = document.querySelector('.hero-title');
         const subtitleEl = document.querySelector('.hero-subtitle');
+        document.title = data.page_title + " | Phitsanulok Heritage";
         if (titleEl) titleEl.textContent = data.hero_title;
         if (subtitleEl) subtitleEl.textContent = data.hero_subtitle;
     }
@@ -102,12 +102,6 @@ class EvaluationSystem {
                     <div class="form-group">
                         <label>${data.form.name_label}</label>
                         <input type="text" name="name" maxlength="100" class="form-input" placeholder="${data.form.name_label}">
-                    </div>
-                    <div class="form-group">
-                        <label>${data.form.role_label}</label>
-                        <select name="role" class="form-select" required>
-                            ${data.form.roles.map((label, index) => `<option value="${ROLE_KEYS[index]}">${label}</option>`).join('')}
-                        </select>
                     </div>
         `;
 
@@ -183,7 +177,6 @@ class EvaluationSystem {
 
         const response = {
             name: (formData.get('name') || '').trim(),
-            role_key: formData.get('role'),
             lang: this.currentLang,
             feedback: (formData.get('feedback') || '').trim(),
             scores

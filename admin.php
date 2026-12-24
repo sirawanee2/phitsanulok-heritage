@@ -319,7 +319,7 @@ function field_error_hint(?AdminFieldError $error, string $key): string
     return $error?->field === $key ? '<span class="field-error" id="error-' . h($key) . '">' . h($error->getMessage()) . '</span>' : '';
 }
 
-$roleLabels = ['tourist' => 'นักท่องเที่ยว', 'student' => 'นักเรียน/นักศึกษา', 'public' => 'ประชาชนทั่วไป', 'expert' => 'ผู้เชี่ยวชาญ'];
+$roleLabels = ['' => 'ไม่ระบุ', 'tourist' => 'นักท่องเที่ยว', 'student' => 'นักเรียน/นักศึกษา', 'public' => 'ประชาชนทั่วไป', 'expert' => 'ผู้เชี่ยวชาญ'];
 $languageLabels = ['th' => 'ไทย', 'en' => 'English', 'zh' => '简体中文'];
 $pageTitles = [
     'overview' => 'ภาพรวมเว็บไซต์',
@@ -351,7 +351,7 @@ $pageTitles = [
             </span>
             <span class="nav-item-text">
                 <span class="nav-item-title">ภาพรวมระบบ</span>
-                <span class="nav-item-sub">สถิติ · ผลประเมิน</span>
+                <span class="nav-item-sub">สถิติ · ผลแบบสอบถาม</span>
             </span>
         </a>
 
@@ -409,7 +409,7 @@ $pageTitles = [
                     <span class="login-pill">ADMIN PORTAL · 360° VIRTUAL TOUR</span>
                 </div>
                 <h2>ระบบบริหารจัดการมรดกทางวัฒนธรรมจังหวัดพิษณุโลก</h2>
-                <p>ระบบจัดการเนื้อหาแหล่งเรียนรู้เสมือนจริง 360 องศา บทบรรยาย 3 ภาษา และติดตามผลประเมินความพึงพอใจ</p>
+                <p>ระบบจัดการเนื้อหาแหล่งเรียนรู้เสมือนจริง 360 องศา บทบรรยาย 3 ภาษา และติดตามผลสำรวจความพึงพอใจ</p>
                 <ul class="login-features">
                     <li>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
@@ -421,7 +421,7 @@ $pageTitles = [
                     </li>
                     <li>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-                        <span>สรุปสถิติผู้เข้าชม ผลประเมินวิจัย และส่งออก CSV</span>
+                        <span>สรุปสถิติผู้เข้าชม ผลแบบสอบถาม และส่งออก CSV</span>
                     </li>
                 </ul>
             </div>
@@ -470,7 +470,7 @@ $pageTitles = [
             </span>
             <div class="cover-content">
                 <h1 id="workspace-title">หน้าหลัก <span class="ov-hero-en">(Admin Dashboard)</span></h1>
-                <p>แดชบอร์ดสรุปข้อมูลการใช้งานและผลประเมิน · ระบบบริหารจัดการมรดกทางวัฒนธรรมจังหวัดพิษณุโลก</p>
+                <p>แดชบอร์ดสรุปข้อมูลการใช้งานและผลแบบสอบถาม · ระบบบริหารจัดการมรดกทางวัฒนธรรมจังหวัดพิษณุโลก</p>
             </div>
         </div>
         <div class="ov-hero-side">
@@ -566,7 +566,7 @@ $pageTitles = [
             ['จัดการสื่อ (ภาพ/เสียง)', 'admin.php?tab=tour#media-stack', 'sc-peach', 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z m3 10 3.5-4 3 3 2.5-2.5L20 15', '#f27024'],
             ['แก้ไขบทบรรยาย', 'admin.php?tab=tour&layer=overview', 'sc-pink', 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 13h4 M9 17h3 M15.5 14.5l3-3 1.5 1.5-3 3-2 .5z', '#5847d6'],
             ['ตรวจและเผยแพร่', 'admin.php?tab=workflow', 'sc-sky', 'M22 2 11 13 M22 2l-7 20-4-9-9-4 20-7z', '#f27024'],
-            ['ดูผลประเมิน', '#evaluation-results', 'sc-mint', 'M5 20v-6 M12 20v-11 M19 20V5', '#5847d6'],
+            ['ดูผลแบบสอบถาม', '#evaluation-results', 'sc-mint', 'M5 20v-6 M12 20v-11 M19 20V5', '#5847d6'],
             ['ส่งออกผล CSV', 'admin.php?download=csv', 'sc-violet', 'M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3', '#5847d6'],
         ];
         ?>
@@ -633,7 +633,7 @@ $pageTitles = [
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
                         </span>
                         <div class="ov-kpi-meta">
-                            <span class="ov-kpi-label">แบบประเมินที่ได้รับ</span>
+                            <span class="ov-kpi-label">แบบสอบถามที่ได้รับ</span>
                             <strong class="ov-kpi-val"><?= number_format($reviewCount) ?></strong>
                         </div>
                     </div>
@@ -654,9 +654,9 @@ $pageTitles = [
                     <span class="ov-card-ico" aria-hidden="true">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
                     </span>
-                    <h2>สถิติแนวโน้มผู้เข้าชม &amp; การประเมิน</h2>
+                    <h2>สถิติแนวโน้มผู้เข้าชม &amp; การตอบแบบสอบถาม</h2>
                 </div>
-                <svg class="ov-line-svg" viewBox="0 0 340 192" role="img" aria-label="กราฟแนวโน้มผู้เข้าชมและการประเมิน 4 สัปดาห์ล่าสุด">
+                <svg class="ov-line-svg" viewBox="0 0 340 192" role="img" aria-label="กราฟแนวโน้มผู้เข้าชมและการตอบแบบสอบถาม 4 สัปดาห์ล่าสุด">
                     <defs>
                         <linearGradient id="ovGradV" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#8b6ce8" stop-opacity="0.28"/>
@@ -686,7 +686,7 @@ $pageTitles = [
                 </svg>
                 <div class="ov-chart-legend">
                     <span><i class="ov-dot ov-dot-vis"></i> ผู้เข้าชม</span>
-                    <span><i class="ov-dot ov-dot-rev"></i> การประเมิน</span>
+                    <span><i class="ov-dot ov-dot-rev"></i> การตอบแบบสอบถาม</span>
                 </div>
             </article>
 
@@ -716,7 +716,7 @@ $pageTitles = [
             <div class="ov-right-col">
                 <article class="ov-box ov-card-scores">
                     <div class="ov-card-head">
-                        <h2>คะแนนประเมินแยกตามหมวดหมู่</h2>
+                        <h2>คะแนนความพึงพอใจแยกตามหมวดหมู่</h2>
                     </div>
                     <div class="ov-scores-body">
                         <div class="ov-score-list">
@@ -822,7 +822,7 @@ $pageTitles = [
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
                     </span>
                     <div>
-                        <h2 id="ov-eval-title">ผลประเมินความพึงพอใจและข้อมูลวิจัย</h2>
+                        <h2 id="ov-eval-title">ผลสำรวจความพึงพอใจและข้อมูลวิจัย</h2>
                         <p class="ov-sec-sub">สรุปค่าทางสถิติรายด้าน รายข้อ 15 ข้อ และข้อเสนอแนะทั้งหมด</p>
                     </div>
                 </div>
@@ -834,10 +834,10 @@ $pageTitles = [
 
             <div class="ov-eval-summary">
                 <article class="ov-box ov-role-card">
-                    <div class="ov-title"><h2>สัดส่วนกลุ่มผู้ตอบแบบประเมิน</h2></div>
+                    <div class="ov-title"><h2>สัดส่วนกลุ่มผู้ตอบแบบสอบถาม</h2></div>
                     <div class="ov-role-body">
                         <div class="ov-role-ring">
-                            <svg viewBox="0 0 100 100" role="img" aria-label="สัดส่วนกลุ่มผู้ตอบแบบประเมิน <?= number_format($reviewCount) ?> รายการ">
+                            <svg viewBox="0 0 100 100" role="img" aria-label="สัดส่วนกลุ่มผู้ตอบแบบสอบถาม <?= number_format($reviewCount) ?> รายการ">
                                 <circle cx="50" cy="50" r="42" fill="none" stroke="#eef1f8" stroke-width="13"/>
                                 <?php foreach ($roleArcs as [$rColor, $rPortion, $rStart]): ?>
                                 <circle cx="50" cy="50" r="42" pathLength="100" fill="none" stroke="<?= h($rColor) ?>" stroke-width="13" stroke-dasharray="<?= $rPortion ?> 100" stroke-dashoffset="<?= -$rStart ?>" transform="rotate(-90 50 50)"/>
@@ -847,7 +847,7 @@ $pageTitles = [
                             </svg>
                         </div>
                         <div class="ov-role-legend">
-                            <?php if (!$reviewCount): ?><p>ยังไม่มีแบบประเมิน</p><?php endif; ?>
+                            <?php if (!$reviewCount): ?><p>ยังไม่มีแบบสอบถาม</p><?php endif; ?>
                             <?php $rIdx = 0; foreach ($roles as $rKey => $rAmount): ?>
                             <div class="ov-role-row">
                                 <span class="ov-role-name">
@@ -886,7 +886,7 @@ $pageTitles = [
             <article class="ov-box ov-eval-list">
                 <div class="ov-eval-list-head">
                     <div class="ov-eval-list-title">
-                        <h3>รายการแบบประเมินทั้งหมด</h3>
+                        <h3>รายการแบบสอบถามทั้งหมด</h3>
                         <span class="ov-count-pill"><?= count($reviews) ?> จาก <?= $reviewCount ?> รายการ</span>
                     </div>
                     <small>เวลาประเทศไทย</small>
@@ -917,7 +917,7 @@ $pageTitles = [
                         </thead>
                         <tbody>
                         <?php if (!$reviews): ?>
-                            <tr><td colspan="5"><?= $q !== '' || $role !== '' ? 'ไม่พบรายการตามตัวกรอง' : 'ยังไม่มีผู้ส่งแบบประเมิน' ?></td></tr>
+                            <tr><td colspan="5"><?= $q !== '' || $role !== '' ? 'ไม่พบรายการตามตัวกรอง' : 'ยังไม่มีผู้ส่งแบบสอบถาม' ?></td></tr>
                         <?php endif; ?>
                         <?php foreach ($reviews as $review):
                             $flatScores = [];

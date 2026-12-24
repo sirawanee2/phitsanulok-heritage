@@ -369,7 +369,7 @@
             "welcome": "ยินดีต้อนรับสู่มรดกโบราณสถานพิษณุโลก เสมือนจริง",
             "description": "สัมผัสความยิ่งใหญ่ของศูนย์ประวัติศาสตร์แห่งชาติผ่านประสบการณ์เสมือนจริง 360° พร้อมเสียงบรรยายอัจฉริยะที่เล่าเรื่องตามจังหวะของคุณ",
             "section_label": "เลือกจุดหมายปลายทาง",
-            "evaluation": "ประเมินผล"
+            "evaluation": "แบบสอบถามความพึงพอใจ"
         }
     },
     "en": {
@@ -742,7 +742,7 @@
             "welcome": "Welcome to Phitsanulok Heritage Sites Virtual Tour",
             "description": "Experience the grandeur of the national historical center through a 360° virtual tour, with intelligent narration that tells the story at your own pace.",
             "section_label": "Select Destination",
-            "evaluation": "Evaluation"
+            "evaluation": "Satisfaction Survey"
         }
     },
     "zh": {
@@ -1091,7 +1091,7 @@
             "welcome": "欢迎来到彭世洛古迹遗产虚拟导览",
             "description": "通过 360° 虚拟之旅，感受国家历史中心的宏伟，智能导览将按您的节奏讲述故事。",
             "section_label": "选择目的地",
-            "evaluation": "评估"
+            "evaluation": "满意度调查"
         }
     },
     "site_info": {
@@ -1591,13 +1591,13 @@
         "th": {
             "name": "น้องไก่เหลือง · ไก่เหลืองหางขาว",
             "hint": "แตะน้องไก่เหลืองเพื่อดูคำแนะนำ",
-            "greet": "สวัสดีครับ! ผมน้องไก่เหลืองเองครับ 🐓 ช่วยประเมินระบบนำชมให้ผมหน่อยนะครับ ใช้เวลาเพียงไม่กี่นาที",
+            "greet": "สวัสดีครับ! ผมน้องไก่เหลืองเองครับ 🐓 ช่วยตอบแบบสอบถามความพึงพอใจให้ผมหน่อยนะครับ ใช้เวลาเพียงไม่กี่นาที",
             "progress": "ตอบแล้ว {n}/{total}",
             "dim_done": "เยี่ยมเลยครับ! ครบด้านที่ {d} แล้ว เหลืออีก {left} ด้าน",
-            "all_done": "ครบทุกข้อแล้วครับ! 🎉 เขียนข้อเสนอแนะเพิ่มได้ แล้วกด “ส่งแบบประเมิน” เลยครับ",
+            "all_done": "ครบทุกข้อแล้วครับ! 🎉 เขียนข้อเสนอแนะเพิ่มได้ แล้วกด “ส่งแบบสอบถาม” เลยครับ",
             "missing": "ยังเหลืออีก {n} ข้อนะครับ ช่วยให้คะแนนให้ครบก่อนส่งนะ",
             "thanks": "ขอบคุณมาก ๆ ครับ 🙏 ทุกความคิดเห็นช่วยพัฒนาระบบนำชมมรดกพิษณุโลกได้จริง ๆ",
-            "results": "นี่คือผลการประเมินรวมจากผู้ใช้ทุกคนครับ 📊",
+            "results": "นี่คือผลสำรวจความพึงพอใจรวมจากผู้ใช้ทุกคนครับ 📊",
             "back": [
                 "ผมกลับมาแล้วครับ! 🐓"
             ],
@@ -1657,14 +1657,14 @@
     },
     "evaluation": {
         "th": {
-            "page_title": "การประเมินผล",
-            "hero_title": "การประเมินผลระบบ",
+            "page_title": "แบบสอบถามความพึงพอใจ",
+            "hero_title": "แบบสอบถามความพึงพอใจ",
             "hero_subtitle": "ความคิดเห็นของคุณคือกุญแจสำคัญในการพัฒนาประสบการณ์การเข้าชมให้ดียิ่งขึ้น",
-            "section_title": "แบบประเมินความพึงพอใจ",
-            "section_desc": "ร่วมแบ่งปัน แชร์มุมมองของคุณ เพื่อประสบการณ์การนำชมที่ไร้รอยต่อ",
+            "section_title": "คำชี้แจง",
+            "section_desc": "กรุณาเลือกจำนวนดาวที่ตรงกับระดับความพึงพอใจของท่านในแต่ละข้อ",
             "tabs": {
                 "questionnaire": "แบบสอบถาม",
-                "results": "ผลการประเมิน"
+                "results": "ผลสำรวจความพึงพอใจ"
             },
             "dimensions": [
                 {
@@ -1729,9 +1729,9 @@
                 ],
                 "feedback_label": "มีไอเดียเจ๋งๆ ไหม? มาร่วมพัฒนาทัวร์เสมือนจริงของเราให้ปังกว่าเดิมกัน!",
                 "feedback_placeholder": "แสดงความคิดเห็นหรือข้อเสนอแนะของคุณ...",
-                "submit": "ส่งแบบประเมิน",
-                "success": "ขอบคุณสำหรับการประเมิน!",
-                "required": "กรุณาประเมินทุกข้อค่ะ"
+                "submit": "ส่งแบบสอบถาม",
+                "success": "ขอบคุณที่ตอบแบบสอบถามค่ะ",
+                "required": "กรุณาตอบคำถามให้ครบทุกข้อ"
             },
             "results": {
                 "total_samples": "จำนวนผู้ตอบแบบสอบถาม",
@@ -1740,7 +1740,7 @@
                 "feedback_count": "รีวิวที่มีข้อเสนอแนะ",
                 "reviews_title": "รีวิวจากผู้ใช้งานจริง",
                 "reviews_empty": "ยังไม่มีรีวิวในขณะนี้ เป็นคนแรกที่ร่วมประเมิน!",
-                "reviews_loading": "กำลังโหลดผลการประเมิน...",
+                "reviews_loading": "กำลังโหลดผลสำรวจความพึงพอใจ...",
                 "criteria": {
                     "4.51-5.00": "มากที่สุด",
                     "3.51-4.50": "มาก",
@@ -1751,11 +1751,11 @@
             }
         },
         "en": {
-            "page_title": "Evaluation",
-            "hero_title": "System Evaluation",
+            "page_title": "Satisfaction Survey",
+            "hero_title": "Satisfaction Survey",
             "hero_subtitle": "Your feedback is the key to improving the visiting experience",
-            "section_title": "User Satisfaction Survey",
-            "section_desc": "Share your perspective with us for a seamless touring experience",
+            "section_title": "Instructions",
+            "section_desc": "Select the number of stars that reflects your satisfaction with each item.",
             "tabs": {
                 "questionnaire": "Questionnaire",
                 "results": "Results"
@@ -1823,9 +1823,9 @@
                 ],
                 "feedback_label": "Got a cool idea? Help us make our virtual tour even more amazing!",
                 "feedback_placeholder": "Share your comments or suggestions...",
-                "submit": "Submit Evaluation",
-                "success": "Thank you for your evaluation!",
-                "required": "Please evaluate all items"
+                "submit": "Submit Survey",
+                "success": "Thank you for completing the survey!",
+                "required": "Please answer all questions."
             },
             "results": {
                 "total_samples": "Total Respondents",
@@ -1845,11 +1845,11 @@
             }
         },
         "zh": {
-            "page_title": "评估",
-            "hero_title": "系统评估",
+            "page_title": "满意度调查",
+            "hero_title": "满意度调查",
             "hero_subtitle": "您的意见是提升参观体验的关键",
-            "section_title": "用户满意度调查",
-            "section_desc": "分享您的观点，共创无缝衔接的导览体验",
+            "section_title": "填写说明",
+            "section_desc": "请为每一项选择相应的星级，表示您的满意程度。",
             "tabs": {
                 "questionnaire": "问卷调查",
                 "results": "评估结果"
@@ -1917,9 +1917,9 @@
                 ],
                 "feedback_label": "有酷炫的点子吗？一起让我们的虚拟导览变得更精彩吧！",
                 "feedback_placeholder": "分享您的意见或建议...",
-                "submit": "提交评估",
-                "success": "感谢您的评估！",
-                "required": "请评估所有项目"
+                "submit": "提交问卷",
+                "success": "感谢您填写问卷！",
+                "required": "请回答所有问题。"
             },
             "results": {
                 "total_samples": "总受访者",

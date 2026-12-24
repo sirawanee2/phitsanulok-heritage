@@ -84,7 +84,7 @@ CREATE TABLE IF NOT EXISTS evaluations (
     id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
     submission_id    CHAR(36)     NOT NULL COMMENT 'UUID made by the browser; blocks double submits',
     name             VARCHAR(100) NOT NULL DEFAULT '-' COMMENT 'optional on the form; "-" when left blank',
-    role_key         ENUM('tourist', 'student', 'public', 'expert') NOT NULL
+    role_key         ENUM('tourist', 'student', 'public', 'expert') NULL DEFAULT NULL
                      COMMENT 'same order as evaluation.<lang>.form.roles in content.json',
     lang             ENUM('th', 'en', 'zh') NOT NULL COMMENT 'language the form was filled in',
     feedback         TEXT         NOT NULL COMMENT 'free-text suggestion; empty string when none',

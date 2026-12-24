@@ -10,7 +10,7 @@ function escapeChapterMarkup(value) {
 
 const T = {
     th: {
-        nav_sites: 'สถานที่', nav_timeline: 'เส้นทางประวัติศาสตร์', nav_eval: 'ประเมินผล',
+        nav_sites: 'สถานที่', nav_timeline: 'เส้นทางประวัติศาสตร์', nav_eval: 'แบบสอบถามความพึงพอใจ',
         eyebrow: 'VIRTUAL HERITAGE · 360°',
         hero_title: 'มรดกโบราณสถาน พิษณุโลก',
         hero_sub: 'ก้าวเข้าสู่ดินแดนสองแคว เมืองพระพุทธชินราชและแผ่นดินเกิดสมเด็จพระนเรศวรมหาราช มากกว่าการชม คือการได้ยืนอยู่ตรงนั้น',
@@ -35,7 +35,7 @@ const T = {
         ]
     },
     en: {
-        nav_sites: 'Sites', nav_timeline: 'Timeline', nav_eval: 'Evaluation',
+        nav_sites: 'Sites', nav_timeline: 'Timeline', nav_eval: 'Satisfaction Survey',
         eyebrow: 'VIRTUAL HERITAGE · 360°',
         hero_title: 'Phitsanulok Heritage',
         hero_sub: 'Step into Song Khwae, home of Phra Buddha Chinnarat and birthplace of King Naresuan the Great, through immersive 360° views with narration in three languages.',
@@ -60,7 +60,7 @@ const T = {
         ]
     },
     zh: {
-        nav_sites: '景点', nav_timeline: '历史长河', nav_eval: '评估',
+        nav_sites: '景点', nav_timeline: '历史长河', nav_eval: '满意度调查',
         eyebrow: 'VIRTUAL HERITAGE · 360°',
         hero_title: '彭世洛 文化遗产',
         hero_sub: '走进“双河之地”彭世洛——成功佛之城、纳黎萱大帝的诞生地。以360°沉浸实景与三语讲解，开启一段穿越时光的旅程。',
