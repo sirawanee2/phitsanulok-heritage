@@ -101,20 +101,29 @@ class HomeV2 {
     }
 
     async init() {
+        const host = window.location.hostname;
+        const pages = host.endsWith('.github.io');
+        const local = ['localhost', '127.0.0.1', '[::1]'].includes(host);
         try {
-            const r = await fetch('api/tour_content.php', { cache: 'no-store' });
-            if (!r.ok) throw new Error('Tour content unavailable');
-            this.content = await r.json();
-        } catch (error) {
-            this.content = null;
-            if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+            if (!pages) {
                 try {
-                    const demo = await fetch('assets/data/content.json', { cache: 'no-store' });
-                    if (demo.ok) this.content = await demo.json();
-                } catch (demoError) {
-                    console.error('Error loading local demo content:', demoError);
+                    const response = await fetch('api/tour_content.php', { cache: 'no-store' });
+                    if (!response.ok) throw new Error('Tour content unavailable');
+                    this.content = await response.json();
+                } catch (error) {
+                    if (!local) throw error;
+                    this.content = null;
                 }
             }
+            if (pages || !this.content) {
+                const response = await fetch('assets/data/content.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Static content unavailable');
+                const data = await response.json();
+                this.content = data;
+            }
+        } catch (error) {
+            this.content = null;
+            console.error('Error loading content:', error);
         }
 
         this.render();
