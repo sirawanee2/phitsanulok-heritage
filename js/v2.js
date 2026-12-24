@@ -311,10 +311,10 @@ class HomeV2 {
     // Hero slideshow photos, in order
     heroImages() {
         return [
-            'img/img_Home/ภาพพื้นหลัง1.JPG',
-            'img/img_Home/ภาพพื้นหลัง2.JPG',
-            'img/img_Home/ภาพพื้นหลัง3.JPG',
-            'img/img_Home/ภาพพื้นหลัง4.JPG'
+            'img/hero/slide1.jpg',
+            'img/hero/slide2.jpg',
+            'img/hero/slide3.jpg',
+            'img/hero/slide4.jpg'
         ];
     }
 
@@ -326,8 +326,10 @@ class HomeV2 {
         if (!wrap || !all.length) return;
         wrap.innerHTML = '<div class="slide"></div><div class="slide"></div>';
         const slides = wrap.querySelectorAll('.slide');
-        const sizes = all.map(src => new Promise(res => {
+        const sizes = all.map((src, index) => new Promise(res => {
+            if (reduceMotion && index) return res(null);
             const im = new Image();
+            im.fetchPriority = index ? 'low' : 'high';
             im.onload = () => res(im.naturalWidth >= 900 ? src : null);
             im.onerror = () => res(null);
             im.src = src;
